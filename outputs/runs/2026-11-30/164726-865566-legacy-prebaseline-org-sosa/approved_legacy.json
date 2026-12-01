@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "run_id": "05a45c1091f746287d64c4b8e9d8d5a8eead747766214941ab6b45aa2026b75f",
+  "direction": "source_to_lower",
+  "validated_at": "2026-12-01T00:47:51.522231+00:00",
+  "source_sha256": "3e01f89a17475a88f8b1606ca0fae04800d34dbbf93adc6db12dc30929848729",
+  "lower_sha256": "c70b0d1c843c0047e4c98e0a89392e46a05752ff6365bda7f7f55303905a0392",
+  "decision_counts": {
+    "Pending": 9
+  },
+  "mappings": []
+}
