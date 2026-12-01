@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ontology-alignment"
+version = "2.0.0"
+description = "Local ontology candidates with manual Excel selection"
+requires-python = ">=3.11"
+dependencies = ["rdflib==7.5.0", "openpyxl==3.1.5", "sentence-transformers>=5,<6"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+ontology-align = "ontology_alignment.cli_v2:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

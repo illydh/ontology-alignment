@@ -1,0 +1,13 @@
+@prefix t: <https://example.org/lower#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+t:Doctor a owl:Class; rdfs:label "Medical doctor"@en;
+  skos:definition "A qualified medical professional who diagnoses and treats human illness."@en .
+t:RiverBank a owl:Class; rdfs:label "Bank"@en;
+  skos:definition "The sloping land along the side of a river or stream."@en .
+t:Vehicle a owl:Class; rdfs:label "Vehicle"@en;
+  skos:definition "A means of transporting people or goods, including cars, boats and aircraft."@en .
+t:Sparse a owl:Class .
+t:Oven a owl:Class; rdfs:label "Oven"@en;
+  skos:definition "A heated chamber used to bake food."@en .

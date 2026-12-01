@@ -1,0 +1,20 @@
+{
+  "development": [
+    {"left": "Physician", "right": "Medical doctor", "left_definition": "A qualified medical professional who diagnoses and treats human illness.", "right_definition": "A qualified medical professional who diagnoses and treats human illness.", "equivalent": true},
+    {"left": "Bank", "right": "Bank", "left_definition": "A financial institution that accepts deposits and lends money.", "right_definition": "The sloping land along the side of a river or stream.", "equivalent": false},
+    {"left": "Automobile", "right": "Car", "left_definition": "A four-wheeled motor vehicle used to carry people on roads.", "right_definition": "A road vehicle with four wheels and an engine, intended to transport people.", "equivalent": true},
+    {"left": "Aircraft", "right": "Airplane", "left_definition": "A powered fixed-wing flying vehicle.", "right_definition": "A flying vehicle with fixed wings propelled by engines.", "equivalent": true},
+    {"left": "Vehicle", "right": "Car", "left_definition": "A means of transporting people or goods.", "right_definition": "A four-wheeled motor vehicle used to carry people on roads.", "equivalent": false},
+    {"left": "Paper", "right": "Reviewer", "left_definition": "A written scientific article submitted for publication.", "right_definition": "A person who evaluates submitted scientific articles.", "equivalent": false}
+  ],
+  "additional_regression": [
+    {"left": "Purchaser", "right": "Buyer", "left_definition": "A person who buys goods or services.", "right_definition": "A person who purchases goods or services.", "equivalent": true},
+    {"left": "Research manuscript", "right": "Research paper", "left_definition": "A written report of original scientific research prepared for publication.", "right_definition": "A written account of original scientific research intended for publication.", "equivalent": true},
+    {"left": "Surgeon", "right": "Surgical physician", "left_definition": "A physician trained to perform surgical operations.", "right_definition": "A medical doctor qualified to carry out surgery.", "equivalent": true},
+    {"left": "Bicycle", "right": "Pedal cycle", "left_definition": "A two-wheeled human-powered vehicle propelled by pedals.", "right_definition": "A vehicle with two wheels that a rider moves by turning pedals.", "equivalent": true},
+    {"left": "Crane", "right": "Crane", "left_definition": "A tall wading bird with a long neck and long legs.", "right_definition": "A machine with a projecting arm used to lift and move heavy loads.", "equivalent": false},
+    {"left": "Mouse", "right": "Mouse", "left_definition": "A small rodent with a pointed snout and a long tail.", "right_definition": "A hand-operated computer input device used to move an on-screen pointer.", "equivalent": false},
+    {"left": "Record", "right": "Record", "left_definition": "A collection of related fields stored as one row in a database.", "right_definition": "An audio recording distributed on a physical disc.", "equivalent": false},
+    {"left": "Parent", "right": "Child", "left_definition": "A person who has a child.", "right_definition": "The offspring of a parent.", "equivalent": false}
+  ]
+}

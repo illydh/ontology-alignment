@@ -1,0 +1,14 @@
+@prefix s: <https://example.org/source#> .
+@prefix t: <https://example.org/lower#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+s:Physician a owl:Class; rdfs:label "Physician"@en;
+  skos:definition "A qualified medical professional who diagnoses and treats human illness."@en .
+s:Bank a owl:Class; rdfs:label "Bank"@en;
+  skos:definition "A financial institution that accepts deposits and lends money."@en .
+s:Car a owl:Class; rdfs:label "Car"@en; rdfs:subClassOf t:Vehicle;
+  skos:definition "A road motor vehicle with four wheels used to transport people."@en .
+s:Unknown a rdfs:Class .
+s:Moon a owl:Class; rdfs:label "Moon"@en;
+  skos:definition "A natural satellite orbiting a planet."@en .
