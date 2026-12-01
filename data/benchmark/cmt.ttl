@@ -1,0 +1,483 @@
+@prefix : <http://cmt#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://cmt> a owl:Ontology .
+
+:Meta-Review a owl:Class ;
+    rdfs:subClassOf :Review .
+
+:PaperAbstract a owl:Class ;
+    rdfs:subClassOf :Paper .
+
+:PaperFullVersion a owl:Class ;
+    rdfs:subClassOf :Paper .
+
+:acceptsHardcopySubmissions a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain :Conference ;
+    rdfs:range xsd:boolean .
+
+:email a owl:DatatypeProperty ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string .
+
+:endReview a owl:ObjectProperty ;
+    rdfs:domain :ProgramCommitteeChair ;
+    rdfs:range :Review .
+
+:hasBid a owl:InverseFunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain :Paper ;
+    rdfs:range :Bid .
+
+:hasConflictOfInterest a owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :Document .
+
+:hasSubjectArea a owl:ObjectProperty ;
+    rdfs:domain :Paper ;
+    rdfs:range :SubjectArea .
+
+:logoURL a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain :Conference ;
+    rdfs:range xsd:anyURI .
+
+:markConflictOfInterest a owl:ObjectProperty ;
+    rdfs:comment """In CMT terms, a ‘Conflict of Interest’ is an association between a specific Reviewer and a specific Paper that states there is a conflict of interest between that Reviewer and that paper. Conflicts can be marked by Authors (during paper submission) or by Reviewers (in Phase 2) or by Chairmen (in Phase 3).
+
+Based on that conflict, the reviewer will not be able to bid on the paper, be assigned to that paper (either automatically by the system or manually by a Chairman) or view review submissions for that paper.
+"""^^xsd:string ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Reviewer :Chairman :Author ) ] ;
+    rdfs:range :Paper .
+
+:maxPapers a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain :ProgramCommitteeMember ;
+    rdfs:range xsd:int .
+
+:paperID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain :Paper ;
+    rdfs:range xsd:unsignedLong .
+
+:setMaxPapers a owl:ObjectProperty ;
+    rdfs:domain :Administrator ;
+    rdfs:range :ProgramCommitteeMember .
+
+:siteURL a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain :Conference ;
+    rdfs:range xsd:anyURI .
+
+:submitPaper a owl:ObjectProperty ;
+    rdfs:domain :Author ;
+    rdfs:range :Paper .
+
+:title a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain :Paper ;
+    rdfs:range xsd:string .
+
+:Acceptance a owl:Class ;
+    rdfs:subClassOf :Decision ;
+    owl:disjointWith :Rejection .
+
+:Chairman a owl:Class ;
+    rdfs:subClassOf :Person ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:unionOf ( :AssociatedChair :ConferenceChair :ProgramCommitteeChair ) ] .
+
+:Meta-Reviewer a owl:Class ;
+    rdfs:comment "A special type of Reviewer.  There can be any number of Reviewers for a given paper, but only one Meta-Reviewer.  The Meta-Reviewer can go over all the reviews submitted for the paper and submit their own review.  Questions for the Meta-Reviewer can be different from those for a normal Reviewer.  Their role is to ensure that the reviews are good and consistent. The decision to use Meta-Reviewers is optional, and must be set before paper assignment occurs."^^xsd:string ;
+    rdfs:subClassOf :Reviewer .
+
+:Rejection a owl:Class ;
+    rdfs:subClassOf :Decision ;
+    owl:disjointWith :Acceptance .
+
+:SubjectArea a owl:Class .
+
+:acceptPaper a owl:FunctionalProperty,
+        owl:InverseFunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain :Administrator ;
+    rdfs:range :Paper ;
+    owl:inverseOf :acceptedBy .
+
+:acceptedBy a owl:FunctionalProperty,
+        owl:InverseFunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain :Paper ;
+    rdfs:range :Administrator ;
+    owl:inverseOf :acceptPaper .
+
+:addProgramCommitteeMember a owl:InverseFunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain :Administrator ;
+    rdfs:range :ProgramCommitteeMember ;
+    owl:inverseOf :addedBy .
+
+:addedBy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain :ProgramCommitteeMember ;
+    rdfs:range :Administrator ;
+    owl:inverseOf :addProgramCommitteeMember .
+
+:adjustBid a owl:InverseFunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain :Reviewer ;
+    rdfs:range :Bid ;
+    owl:inverseOf :adjustedBy .
+
+:adjustedBy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain :Bid ;
+    rdfs:range :Reviewer ;
+    owl:inverseOf :adjustBid .
+
+:assignExternalReviewer a owl:InverseFunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain :Reviewer ;
+    rdfs:range :ExternalReviewer ;
+    owl:inverseOf :assignedByReviewer .
+
+:assignReviewer a owl:ObjectProperty ;
+    rdfs:domain :Administrator ;
+    rdfs:range :Reviewer ;
+    owl:inverseOf :assignedByAdministrator .
+
+:assignedByAdministrator a owl:ObjectProperty ;
+    rdfs:domain :Reviewer ;
+    rdfs:range :Administrator ;
+    owl:inverseOf :assignReviewer .
+
+:assignedTo a owl:ObjectProperty ;
+    rdfs:domain :Paper ;
+    rdfs:range :Reviewer ;
+    owl:inverseOf :hasBeenAssigned .
+
+:co-writePaper a owl:ObjectProperty ;
+    rdfs:domain :Co-author ;
+    rdfs:range :Paper ;
+    owl:inverseOf :hasCo-author .
+
+:date a owl:DatatypeProperty ;
+    rdfs:domain :Conference ;
+    rdfs:range xsd:date .
+
+:detailsEnteredBy a owl:ObjectProperty ;
+    rdfs:domain :Conference ;
+    rdfs:range :Administrator ;
+    owl:inverseOf :enterConferenceDetails .
+
+:enableVirtualMeeting a owl:ObjectProperty ;
+    rdfs:domain :Administrator ;
+    rdfs:range :Conference ;
+    owl:inverseOf :virtualMeetingEnabledBy .
+
+:enterConferenceDetails a owl:ObjectProperty ;
+    rdfs:domain :Administrator ;
+    rdfs:range :Conference ;
+    owl:inverseOf :detailsEnteredBy .
+
+:enterReviewCriteria a owl:ObjectProperty ;
+    rdfs:domain :Administrator ;
+    rdfs:range :Conference ;
+    owl:inverseOf :reviewCriteriaEnteredBy .
+
+:finalizePaperAssignment a owl:ObjectProperty ;
+    rdfs:domain :Administrator ;
+    rdfs:range :Conference ;
+    owl:inverseOf :paperAssignmentFinalizedBy .
+
+:hardcopyMailingManifestsPrintedBy a owl:ObjectProperty ;
+    rdfs:domain :Conference ;
+    rdfs:range :Administrator ;
+    owl:inverseOf :printHardcopyMailingManifests .
+
+:hasAuthor a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain :Paper ;
+    rdfs:range :Author ;
+    owl:inverseOf :writePaper .
+
+:hasBeenAssigned a owl:ObjectProperty ;
+    rdfs:domain :Reviewer ;
+    rdfs:range :Paper ;
+    owl:inverseOf :assignedTo .
+
+:hasCo-author a owl:ObjectProperty ;
+    rdfs:domain :Paper ;
+    rdfs:range :Co-author ;
+    owl:inverseOf :co-writePaper .
+
+:hasConferenceMember a owl:ObjectProperty ;
+    rdfs:domain :Conference ;
+    rdfs:range :ConferenceMember ;
+    owl:inverseOf :memberOfConference .
+
+:hasProgramCommitteeMember a owl:ObjectProperty ;
+    rdfs:domain :ProgramCommittee ;
+    rdfs:range :ProgramCommitteeMember ;
+    owl:inverseOf :memberOfProgramCommittee .
+
+:memberOfConference a owl:ObjectProperty ;
+    rdfs:domain :ConferenceMember ;
+    rdfs:range :Conference ;
+    owl:inverseOf :hasConferenceMember .
+
+:memberOfProgramCommittee a owl:ObjectProperty ;
+    rdfs:domain :ProgramCommitteeMember ;
+    rdfs:range :ProgramCommittee ;
+    owl:inverseOf :hasProgramCommitteeMember .
+
+:name a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Conference :Person ) ] ;
+    rdfs:range xsd:string .
+
+:paperAssignmentFinalizedBy a owl:ObjectProperty ;
+    rdfs:domain :Conference ;
+    rdfs:range :Administrator ;
+    owl:inverseOf :finalizePaperAssignment .
+
+:paperAssignmentToolsRunBy a owl:ObjectProperty ;
+    rdfs:domain :Conference ;
+    rdfs:range :Administrator ;
+    owl:inverseOf :runPaperAssignmentTools .
+
+:printHardcopyMailingManifests a owl:ObjectProperty ;
+    rdfs:domain :Administrator ;
+    rdfs:range :Conference ;
+    owl:inverseOf :hardcopyMailingManifestsPrintedBy .
+
+:readByMeta-Reviewer a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain :Paper ;
+    rdfs:range :Meta-Reviewer .
+
+:readPaper a owl:ObjectProperty ;
+    rdfs:domain :Reviewer ;
+    rdfs:range :Paper ;
+    owl:inverseOf :readByReviewer .
+
+:rejectPaper a owl:InverseFunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain :Administrator ;
+    rdfs:range :Paper ;
+    owl:inverseOf :rejectedBy .
+
+:rejectedBy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain :Paper ;
+    rdfs:range :Administrator ;
+    owl:inverseOf :rejectPaper .
+
+:reviewCriteriaEnteredBy a owl:ObjectProperty ;
+    rdfs:domain :Conference ;
+    rdfs:range :Administrator ;
+    owl:inverseOf :enterReviewCriteria .
+
+:reviewerBiddingStartedBy a owl:ObjectProperty ;
+    rdfs:domain :Conference ;
+    rdfs:range :Administrator ;
+    owl:inverseOf :startReviewerBidding .
+
+:reviewsPerPaper a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain :Conference ;
+    rdfs:range xsd:int .
+
+:runPaperAssignmentTools a owl:ObjectProperty ;
+    rdfs:domain :Administrator ;
+    rdfs:range :Conference ;
+    owl:inverseOf :paperAssignmentToolsRunBy .
+
+:startReviewerBidding a owl:ObjectProperty ;
+    rdfs:domain :Administrator ;
+    rdfs:range :Conference ;
+    owl:inverseOf :reviewerBiddingStartedBy .
+
+:virtualMeetingEnabledBy a owl:ObjectProperty ;
+    rdfs:domain :Conference ;
+    rdfs:range :Administrator ;
+    owl:inverseOf :enableVirtualMeeting .
+
+:writePaper a owl:InverseFunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain :Author ;
+    rdfs:range :Paper ;
+    owl:inverseOf :hasAuthor .
+
+:writeReview a owl:InverseFunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain :Reviewer ;
+    rdfs:range :Review ;
+    owl:inverseOf :writtenBy .
+
+:writtenBy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain :Review ;
+    rdfs:range :Reviewer ;
+    owl:inverseOf :writeReview .
+
+:AssociatedChair a owl:Class ;
+    rdfs:subClassOf :ConferenceMember ;
+    owl:disjointWith :ConferenceChair .
+
+:AuthorNotReviewer a owl:Class ;
+    rdfs:subClassOf :Author ;
+    owl:disjointWith :ProgramCommitteeMember,
+        :Reviewer .
+
+:Co-author a owl:Class ;
+    rdfs:subClassOf :Author .
+
+:ConferenceChair a owl:Class ;
+    rdfs:subClassOf :ConferenceMember ;
+    owl:disjointWith :AssociatedChair .
+
+:ProgramCommitteeChair a owl:Class ;
+    rdfs:subClassOf :ProgramCommitteeMember .
+
+:assignedByReviewer a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain :ExternalReviewer ;
+    rdfs:range :Reviewer ;
+    owl:inverseOf :assignExternalReviewer .
+
+:hasDecision a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain :Paper ;
+    rdfs:range :Decision .
+
+:readByReviewer a owl:ObjectProperty ;
+    rdfs:domain :Paper ;
+    rdfs:range :Reviewer ;
+    owl:inverseOf :readPaper .
+
+:ExternalReviewer a owl:Class ;
+    rdfs:comment "An External Reviewer is a person that has been assigned to review a paper for another Reviewer, but is not themselves a Reviewer. "^^xsd:string ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:int ;
+            owl:onProperty :assignedByReviewer ],
+        :Person ;
+    owl:disjointWith :Reviewer .
+
+:User a owl:Class ;
+    rdfs:subClassOf :Person .
+
+:Review a owl:Class ;
+    rdfs:subClassOf :Document ;
+    owl:disjointWith :Paper .
+
+:Author a owl:Class ;
+    rdfs:subClassOf :ConferenceMember,
+        :User .
+
+:Preference a owl:Class ;
+    owl:disjointWith :Bid,
+        :Conference,
+        :Decision,
+        :Document,
+        :Person,
+        :ProgramCommittee .
+
+:ConferenceMember a owl:Class ;
+    rdfs:subClassOf :Person .
+
+:ProgramCommittee a owl:Class ;
+    owl:disjointWith :Bid,
+        :Conference,
+        :Decision,
+        :Document,
+        :Person,
+        :Preference .
+
+:ProgramCommitteeMember a owl:Class ;
+    rdfs:comment "The Program Committee consists of all members of the conference except for Authors who are not also Reviewers."^^xsd:string ;
+    rdfs:subClassOf :ConferenceMember,
+        :Person ;
+    owl:disjointWith :AuthorNotReviewer .
+
+:Bid a owl:Class ;
+    owl:disjointWith :Conference,
+        :Decision,
+        :Document,
+        :Person,
+        :Preference,
+        :ProgramCommittee .
+
+:Decision a owl:Class ;
+    owl:disjointWith :Bid,
+        :Conference,
+        :Document,
+        :Person,
+        :Preference,
+        :ProgramCommittee .
+
+:Document a owl:Class ;
+    owl:disjointWith :Bid,
+        :Conference,
+        :Decision,
+        :Person,
+        :Preference,
+        :ProgramCommittee .
+
+:Person a owl:Class ;
+    owl:disjointWith :Bid,
+        :Conference,
+        :Decision,
+        :Document,
+        :Preference,
+        :ProgramCommittee .
+
+:Reviewer a owl:Class ;
+    rdfs:subClassOf :ConferenceMember,
+        :User ;
+    owl:disjointWith :AuthorNotReviewer,
+        :ExternalReviewer .
+
+:Administrator a owl:Class ;
+    rdfs:subClassOf :User .
+
+:Paper a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:int ;
+            owl:onProperty :readByMeta-Reviewer ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:int ;
+            owl:onProperty :readByReviewer ],
+        [ a owl:Restriction ;
+            owl:minCardinality "0"^^xsd:int ;
+            owl:onProperty :hasDecision ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:int ;
+            owl:onProperty :hasDecision ],
+        :Document ;
+    owl:disjointWith :Review .
+
+:Conference a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:int ;
+            owl:onProperty :name ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:int ;
+            owl:onProperty :date ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:int ;
+            owl:onProperty :reviewsPerPaper ],
+        owl:Thing ;
+    owl:disjointWith :Bid,
+        :Decision,
+        :Document,
+        :Person,
+        :Preference,
+        :ProgramCommittee .
+

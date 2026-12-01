@@ -1,0 +1,1654 @@
+@prefix : <http://edas#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://edas> a owl:Ontology ;
+    rdfs:comment "EDAS Conference Menagement Ontology (for 4iz440)"^^xsd:string ;
+    owl:versionInfo "1.5"^^xsd:string .
+
+:AccommodationPlace a owl:Class ;
+    rdfs:subClassOf :Place .
+
+:Attendee a owl:Class ;
+    rdfs:subClassOf :Person .
+
+:CallForManuscripts a owl:Class ;
+    rdfs:comment "Call For Manuscripts"^^xsd:string ;
+    rdfs:subClassOf :Call .
+
+:CallForPapers a owl:Class ;
+    rdfs:comment "Call For Papers"^^xsd:string ;
+    rdfs:subClassOf :Call .
+
+:CallForReviews a owl:Class ;
+    rdfs:comment "Call For Reviews"^^xsd:string ;
+    rdfs:subClassOf :Call .
+
+:ConferenceDinner a owl:Class ;
+    rdfs:subClassOf :MealEvent .
+
+:ConferenceVenuePlace a owl:Class ;
+    rdfs:subClassOf :Place .
+
+:DiningPlace a owl:Class ;
+    rdfs:subClassOf :Place .
+
+:Excursion a owl:Class ;
+    rdfs:subClassOf :SocialEvent .
+
+:MeetingRoomPlace a owl:Class ;
+    rdfs:subClassOf :Place .
+
+:NumericalReviewQuestion a owl:Class ;
+    rdfs:subClassOf :ReviewQuestion .
+
+:PersonalPublicationHistory a owl:Class ;
+    rdfs:subClassOf :PersonalHistory .
+
+:Presenter a owl:Class ;
+    rdfs:subClassOf :Author .
+
+:RatedPapers a owl:Class ;
+    rdfs:subClassOf :ActivePaper ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty :hasRating ;
+            owl:someValuesFrom :ReviewRating ] .
+
+:Reception a owl:Class ;
+    rdfs:subClassOf :SocialEvent .
+
+:SingleLevelConference a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Conference [ a owl:Restriction ;
+                        owl:allValuesFrom :Person ;
+                        owl:onProperty :hasMember ] [ a owl:Class ;
+                        owl:complementOf :TwoLevelConference ] ) ] .
+
+:TextualReviewQuestion a owl:Class ;
+    rdfs:subClassOf :ReviewQuestion .
+
+:TravelGrant a owl:Class ;
+    rdfs:subClassOf :Sponsorship .
+
+:hasBiography a owl:DatatypeProperty ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string .
+
+:hasCity a owl:DatatypeProperty ;
+    rdfs:domain :ContactInformation ;
+    rdfs:range xsd:string .
+
+:hasCostAmount a owl:DatatypeProperty ;
+    rdfs:domain :Sponsorship ;
+    rdfs:range xsd:int .
+
+:hasCostCurrency a owl:DatatypeProperty ;
+    rdfs:domain :Sponsorship ;
+    rdfs:range xsd:string .
+
+:hasEmail a owl:DatatypeProperty ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :ContactInformation :Person ) ] ;
+    rdfs:range xsd:string .
+
+:hasEndDateTime a owl:DatatypeProperty ;
+    rdfs:domain :ConferenceEvent ;
+    rdfs:range xsd:dateTime .
+
+:hasFirstName a owl:DatatypeProperty ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string .
+
+:hasLastName a owl:DatatypeProperty ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string .
+
+:hasPhone a owl:DatatypeProperty ;
+    rdfs:domain :ContactInformation ;
+    rdfs:range xsd:string .
+
+:hasPostalCode a owl:DatatypeProperty ;
+    rdfs:domain :ContactInformation ;
+    rdfs:range xsd:string .
+
+:hasStartDateTime a owl:DatatypeProperty ;
+    rdfs:domain :ConferenceEvent ;
+    rdfs:range xsd:dateTime .
+
+:hasStreet a owl:DatatypeProperty ;
+    rdfs:domain :ContactInformation ;
+    rdfs:range xsd:string .
+
+:hasSubmissionDeadline a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain :Call ;
+    rdfs:range xsd:dateTime .
+
+:hasSubmissionInstructions a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain :Call ;
+    rdfs:range xsd:string .
+
+:Argentina a :Country .
+
+:Armenia a :Country .
+
+:Australia a :Country .
+
+:Austria a :Country .
+
+:Azerbaijan a :Country .
+
+:Bahamas a :Country .
+
+:Bahrain a :Country .
+
+:Bangladesh a :Country .
+
+:Belarus a :Country .
+
+:Belgium a :Country .
+
+:BosniaAndHerzegovina a :Country .
+
+:Botswana a :Country .
+
+:Brazil a :Country .
+
+:Bulgaria a :Country .
+
+:Cambodia a :Country .
+
+:Canada a :Country .
+
+:Chile a :Country .
+
+:China a :Country .
+
+:ClosingTalk a owl:Class ;
+    rdfs:subClassOf :TalkEvent ;
+    owl:disjointWith :WelcomeTalk .
+
+:CocosIslands a :Country .
+
+:CoffeeBreak a owl:Class ;
+    rdfs:subClassOf :BreakEvent .
+
+:Colombia a :Country .
+
+:Croatia a :Country .
+
+:Cuba a :Country .
+
+:Cyprus a :Country .
+
+:CzechRepublic a :Country .
+
+:DemocraticRepublicOfCongo a :Country .
+
+:Denmark a :Country .
+
+:Ecuador a :Country .
+
+:Egypt a :Country .
+
+:Estonia a :Country .
+
+:Ethiopia a :Country .
+
+:EuropeanUnion a :Country .
+
+:Finland a :Country .
+
+:France a :Country .
+
+:FreeTimeBreak a owl:Class ;
+    rdfs:subClassOf :BreakEvent .
+
+:Georgia a :Country .
+
+:Germany a :Country .
+
+:Ghana a :Country .
+
+:Greece a :Country .
+
+:HongKong a :Country .
+
+:Hungary a :Country .
+
+:Iceland a :Country .
+
+:India a :Country .
+
+:Indonesia a :Country .
+
+:Iran a :Country .
+
+:Iraq a :Country .
+
+:Ireland a :Country .
+
+:Israel a :Country .
+
+:Italy a :Country .
+
+:Japan a :Country .
+
+:Jordan a :Country .
+
+:Kenya a :Country .
+
+:Korea a :Country .
+
+:Kuwait a :Country .
+
+:Latvia a :Country .
+
+:Lebanon a :Country .
+
+:Libya a :Country .
+
+:Lithuania a :Country .
+
+:Luxemburg a :Country .
+
+:Macao a :Country .
+
+:Macedonia a :Country .
+
+:Madagascar a :Country .
+
+:Malaysia a :Country .
+
+:Malta a :Country .
+
+:Mauritius a :Country .
+
+:MealBreak a owl:Class ;
+    rdfs:subClassOf :BreakEvent .
+
+:Mexico a :Country .
+
+:Mongolia a :Country .
+
+:Morocco a :Country .
+
+:Nepal a :Country .
+
+:Netherlands a :Country .
+
+:NewZealand a :Country .
+
+:Nicaragua a :Country .
+
+:Nigeria a :Country .
+
+:NorthKorea a :Country .
+
+:Norway a :Country .
+
+:Oman a :Country .
+
+:Pakistan a :Country .
+
+:Paraguay a :Country .
+
+:Peru a :Country .
+
+:Philippines a :Country .
+
+:Poland a :Country .
+
+:Portugal a :Country .
+
+:PuertoRico a :Country .
+
+:Qatar a :Country .
+
+:Romania a :Country .
+
+:Russia a :Country .
+
+:SanMarino a :Country .
+
+:SaudiArabia a :Country .
+
+:Senegal a :Country .
+
+:SerbiaAndMontenegro a :Country .
+
+:Singapore a :Country .
+
+:Slovakia a :Country .
+
+:Slovenia a :Country .
+
+:SouthAfrica a :Country .
+
+:Spain a :Country .
+
+:SriLanka a :Country .
+
+:Sweden a :Country .
+
+:Switzerland a :Country .
+
+:Syria a :Country .
+
+:Taiwan a :Country .
+
+:Tajikistan a :Country .
+
+:Tanzania a :Country .
+
+:Thailand a :Country .
+
+:Tunisia a :Country .
+
+:Turkey a :Country .
+
+:Turkmenistan a :Country .
+
+:TwoLevelConference a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Conference [ a owl:Restriction ;
+                        owl:allValuesFrom :Person ;
+                        owl:onProperty :hasMember ] [ a owl:Restriction ;
+                        owl:onProperty :hasMember ;
+                        owl:someValuesFrom :TPCMember ] ) ] .
+
+:UAE a :Country .
+
+:USA a :Country .
+
+:Uganda a :Country .
+
+:Ukraine a :Country .
+
+:UnitedKingdom a :Country .
+
+:Uruguay a :Country .
+
+:Venezuela a :Country .
+
+:Vietnam a :Country .
+
+:WelcomeTalk a owl:Class ;
+    rdfs:subClassOf :TalkEvent ;
+    owl:disjointWith :ClosingTalk .
+
+:Yemen a :Country .
+
+:Zimbabwe a :Country .
+
+:attendeeAt a owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :ConferenceEvent ;
+    owl:inverseOf :hasAttendee .
+
+:belongsToEvent a owl:ObjectProperty ;
+    rdfs:domain :Programme ;
+    rdfs:range :ConferenceEvent ;
+    owl:inverseOf :hasProgramme .
+
+:endDate a owl:DatatypeProperty ;
+    rdfs:comment "Conference End Date and Time"^^xsd:string ;
+    rdfs:domain :Conference ;
+    rdfs:range xsd:dateTime .
+
+:forEvent a owl:ObjectProperty ;
+    rdfs:domain :Call ;
+    rdfs:range :AcademicEvent ;
+    owl:inverseOf :hasCall .
+
+:hasAttendee a owl:ObjectProperty ;
+    rdfs:domain :ConferenceEvent ;
+    rdfs:range :Person ;
+    owl:inverseOf :attendeeAt .
+
+:hasCall a owl:ObjectProperty ;
+    rdfs:domain :AcademicEvent ;
+    rdfs:range :Call ;
+    owl:inverseOf :forEvent .
+
+:hasCountry a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain :Conference ;
+    rdfs:range :Country .
+
+:hasLocation a owl:ObjectProperty ;
+    rdfs:domain :ConferenceEvent ;
+    rdfs:range :Place ;
+    owl:inverseOf :isLocationOf .
+
+:hasMenu a owl:ObjectProperty ;
+    rdfs:domain :MealEvent ;
+    rdfs:range :MealMenu ;
+    owl:inverseOf :isMenuOf .
+
+:hasName a owl:DatatypeProperty ;
+    rdfs:comment "Conference Full Name"^^xsd:string ;
+    rdfs:domain :Conference ;
+    rdfs:range xsd:string .
+
+:hasProgramme a owl:ObjectProperty ;
+    rdfs:domain :ConferenceEvent ;
+    rdfs:range :Programme ;
+    owl:inverseOf :belongsToEvent .
+
+:hasRating a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain :ActivePaper ;
+    rdfs:range :ReviewRating .
+
+:hasRelatedPaper a owl:ObjectProperty ;
+    rdfs:domain :Author ;
+    rdfs:range :Paper ;
+    owl:inverseOf :isWrittenBy .
+
+:hasReviewHistory a owl:ObjectProperty ;
+    rdfs:domain :Reviewer ;
+    rdfs:range :PersonalReviewHistory ;
+    owl:inverseOf :isReviewHistoryOf .
+
+:initiates a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :ConferenceChair :SessionChair :TPCMember ) ] ;
+    rdfs:range :Call ;
+    owl:inverseOf :isInitiatedBy .
+
+:isInitiatedBy a owl:ObjectProperty ;
+    rdfs:domain :Call ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :SessionChair :TPCMember :ConferenceChair ) ] ;
+    owl:inverseOf :initiates .
+
+:isLocationOf a owl:ObjectProperty ;
+    rdfs:domain :Place ;
+    rdfs:range :ConferenceEvent ;
+    owl:inverseOf :hasLocation .
+
+:isMemberOf a owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :Conference ;
+    owl:inverseOf :hasMember .
+
+:isMenuOf a owl:ObjectProperty ;
+    rdfs:domain :MealMenu ;
+    rdfs:range :MealEvent ;
+    owl:inverseOf :hasMenu .
+
+:isProviderOf a owl:ObjectProperty ;
+    rdfs:domain :Organization ;
+    rdfs:range :Sponsorship ;
+    owl:inverseOf :providedBy .
+
+:isReviewHistoryOf a owl:ObjectProperty ;
+    rdfs:domain :PersonalReviewHistory ;
+    rdfs:range :Reviewer ;
+    owl:inverseOf :hasReviewHistory .
+
+:isReviewedBy a owl:ObjectProperty ;
+    rdfs:domain :Paper ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :SessionChair :Reviewer :TPCMember :ConferenceChair ) ] ;
+    owl:inverseOf :isReviewing .
+
+:isTopicOf a owl:ObjectProperty ;
+    rdfs:domain :Topic ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :Paper :Conference ) ] ;
+    owl:inverseOf :hasTopic .
+
+:isWrittenBy a owl:ObjectProperty ;
+    rdfs:domain :Paper ;
+    rdfs:range :Author ;
+    owl:inverseOf :hasRelatedPaper .
+
+:manuscriptDueOn a owl:DatatypeProperty ;
+    rdfs:comment "Conference Manuscript Date and Time Deadline"^^xsd:string ;
+    rdfs:domain :Conference ;
+    rdfs:range xsd:dateTime .
+
+:paperDueOn a owl:DatatypeProperty ;
+    rdfs:comment "Conference Paper Date and Time Deadline"^^xsd:string ;
+    rdfs:domain :Conference ;
+    rdfs:range xsd:dateTime .
+
+:providedBy a owl:ObjectProperty ;
+    rdfs:domain :Sponsorship ;
+    rdfs:range :Organization ;
+    owl:inverseOf :isProviderOf .
+
+:registrationDueOn a owl:DatatypeProperty ;
+    rdfs:comment "Conference Registration Date and Time Deadline"^^xsd:string ;
+    rdfs:domain :Conference ;
+    rdfs:range xsd:dateTime .
+
+:relatedToEvent a owl:ObjectProperty ;
+    rdfs:domain :AcceptedPaper ;
+    rdfs:range :PaperPresentation ;
+    owl:inverseOf :relatedToPaper .
+
+:relatedToPaper a owl:ObjectProperty ;
+    rdfs:domain :PaperPresentation ;
+    rdfs:range :AcceptedPaper ;
+    owl:inverseOf :relatedToEvent .
+
+:relatesTo a owl:ObjectProperty ;
+    rdfs:domain :Document ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :AcademicEvent :Conference :Person :ConferenceSession ) ] ;
+    owl:inverseOf :hasRelatedDocument .
+
+:startDate a owl:DatatypeProperty ;
+    rdfs:comment "Conference Start Date and Time"^^xsd:string ;
+    rdfs:domain :Conference ;
+    rdfs:range xsd:dateTime .
+
+owl:Thing owl:versionInfo """OWLUnitTest:<?xml version="1.0" encoding="UTF-8"?>
+<OWLUnitTest enabled="true" satisfiable="true">
+    <superclasses/>
+    <subclasses/>
+    <comment/>
+</OWLUnitTest>
+"""^^xsd:string .
+
+:PersonalReviewHistory a owl:Class ;
+    rdfs:subClassOf :PersonalHistory .
+
+:SocialEvent a owl:Class ;
+    rdfs:subClassOf :NonAcademicEvent .
+
+:hasRelatedDocument a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :AcademicEvent :Conference :Person :ConferenceSession ) ] ;
+    rdfs:range :Document ;
+    owl:inverseOf :relatesTo .
+
+:hasTopic a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Conference :Paper ) ] ;
+    rdfs:range :Topic ;
+    owl:inverseOf :isTopicOf .
+
+:isReviewing a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Reviewer :SessionChair :TPCMember :ConferenceChair ) ] ;
+    rdfs:range :Paper ;
+    owl:inverseOf :isReviewedBy .
+
+:AcademiaOrganization a owl:Class ;
+    rdfs:subClassOf :Organization ;
+    owl:disjointWith :GovernmentOrganization,
+        :IndustryOrganization,
+        :NGO .
+
+:GovernmentOrganization a owl:Class ;
+    rdfs:subClassOf :Organization ;
+    owl:disjointWith :AcademiaOrganization,
+        :IndustryOrganization,
+        :NGO .
+
+:IndustryOrganization a owl:Class ;
+    rdfs:subClassOf :Organization ;
+    owl:disjointWith :AcademiaOrganization,
+        :GovernmentOrganization,
+        :NGO .
+
+:NGO a owl:Class ;
+    rdfs:subClassOf :Organization ;
+    owl:disjointWith :AcademiaOrganization,
+        :GovernmentOrganization,
+        :IndustryOrganization .
+
+:OrganizationalMeeting a owl:Class ;
+    rdfs:subClassOf :AcademicEvent ;
+    owl:disjointWith :PaperPresentation,
+        :TalkEvent,
+        :Workshop .
+
+:Workshop a owl:Class ;
+    rdfs:subClassOf :AcademicEvent ;
+    owl:disjointWith :OrganizationalMeeting,
+        :PaperPresentation,
+        :TalkEvent .
+
+:AcceptRating a owl:Class ;
+    rdfs:subClassOf :ReviewRating ;
+    owl:disjointWith :AccpetIfRoomRating,
+        :RejectRating,
+        :WeekRejectRating .
+
+:AccpetIfRoomRating a owl:Class ;
+    rdfs:subClassOf :ReviewRating ;
+    owl:disjointWith :AcceptRating,
+        :RejectRating,
+        :WeekRejectRating .
+
+:BreakEvent a owl:Class ;
+    rdfs:subClassOf :NonAcademicEvent ;
+    owl:disjointWith :MealEvent ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:unionOf ( :CoffeeBreak :FreeTimeBreak :MealBreak ) ] .
+
+:MealEvent a owl:Class ;
+    rdfs:subClassOf :NonAcademicEvent ;
+    owl:disjointWith :BreakEvent .
+
+:NonAcademicEvent a owl:Class ;
+    rdfs:subClassOf :ConferenceEvent ;
+    owl:disjointWith :AcademicEvent .
+
+:RejectRating a owl:Class ;
+    rdfs:subClassOf :ReviewRating ;
+    owl:disjointWith :AcceptRating,
+        :AccpetIfRoomRating,
+        :WeekRejectRating .
+
+:Review a owl:Class ;
+    rdfs:subClassOf :Document ;
+    owl:disjointWith :MealMenu,
+        :Paper,
+        :Programme,
+        :SlideSet .
+
+:Reviewer a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( [ a owl:Restriction ;
+                        owl:onProperty :isReviewing ;
+                        owl:someValuesFrom :Paper ] :Person ) ] .
+
+:SlideSet a owl:Class ;
+    rdfs:subClassOf :Document ;
+    owl:disjointWith :MealMenu,
+        :Paper,
+        :Programme,
+        :Review .
+
+:WeekRejectRating a owl:Class ;
+    rdfs:subClassOf :ReviewRating ;
+    owl:disjointWith :AcceptRating,
+        :AccpetIfRoomRating,
+        :RejectRating .
+
+:hasMember a owl:ObjectProperty ;
+    rdfs:domain :Conference ;
+    rdfs:range :Person ;
+    owl:inverseOf :isMemberOf .
+
+:ConferenceChair a owl:Class ;
+    rdfs:subClassOf :Person ;
+    owl:disjointWith :Author .
+
+:PaperPresentation a owl:Class ;
+    rdfs:subClassOf :AcademicEvent ;
+    owl:disjointWith :OrganizationalMeeting,
+        :TalkEvent,
+        :Workshop .
+
+:PendingPaper a owl:Class ;
+    rdfs:subClassOf :Paper ;
+    owl:disjointWith :AcceptedPaper,
+        :ActivePaper,
+        :PublishedPaper,
+        :RejectedPaper,
+        :WithdrawnPaper .
+
+:PublishedPaper a owl:Class ;
+    rdfs:subClassOf :Paper ;
+    owl:disjointWith :AcceptedPaper,
+        :ActivePaper,
+        :PendingPaper,
+        :RejectedPaper,
+        :WithdrawnPaper .
+
+:RejectedPaper a owl:Class ;
+    rdfs:subClassOf :Paper ;
+    owl:disjointWith :AcceptedPaper,
+        :ActivePaper,
+        :PendingPaper,
+        :PublishedPaper,
+        :WithdrawnPaper .
+
+:SessionChair a owl:Class ;
+    rdfs:subClassOf :Person ;
+    owl:disjointWith :Author .
+
+:TalkEvent a owl:Class ;
+    rdfs:subClassOf :AcademicEvent ;
+    owl:disjointWith :OrganizationalMeeting,
+        :PaperPresentation,
+        :Workshop .
+
+:WithdrawnPaper a owl:Class ;
+    rdfs:subClassOf :Paper ;
+    owl:disjointWith :AcceptedPaper,
+        :ActivePaper,
+        :PendingPaper,
+        :PublishedPaper,
+        :RejectedPaper .
+
+:Author a owl:Class ;
+    owl:disjointWith :ConferenceChair,
+        :SessionChair,
+        :TPCMember ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( [ a owl:Restriction ;
+                        owl:onProperty :hasRelatedDocument ;
+                        owl:someValuesFrom :Paper ] :Person ) ] .
+
+:MealMenu a owl:Class ;
+    rdfs:subClassOf :Document ;
+    owl:disjointWith :Paper,
+        :Programme,
+        :Review,
+        :SlideSet .
+
+:Programme a owl:Class ;
+    rdfs:subClassOf :Document ;
+    owl:disjointWith :MealMenu,
+        :Paper,
+        :Review,
+        :SlideSet .
+
+:TPCMember a owl:Class ;
+    rdfs:subClassOf :Person ;
+    owl:disjointWith :Author .
+
+:AcceptedPaper a owl:Class ;
+    rdfs:subClassOf :Paper ;
+    owl:disjointWith :ActivePaper,
+        :PendingPaper,
+        :PublishedPaper,
+        :RejectedPaper,
+        :WithdrawnPaper .
+
+:ActivePaper a owl:Class ;
+    rdfs:subClassOf :Paper ;
+    owl:disjointWith :AcceptedPaper,
+        :PendingPaper,
+        :PublishedPaper,
+        :RejectedPaper,
+        :WithdrawnPaper .
+
+:ComputerNetworksAapplicationsTopic a owl:Class ;
+    rdfs:subClassOf :ComputerNetworksTopic ;
+    owl:disjointWith :ComputerNetworksEnterpriseTopic,
+        :ComputerNetworksManagementTopic,
+        :ComputerNetworksMeasurementsTopic,
+        :ComputerNetworksOpticalTopic,
+        :ComputerNetworksSecurityTopic,
+        :ComputerNetworksSensorTopic,
+        :ComputerNetworksSwitchingTopic .
+
+:ComputerNetworksEnterpriseTopic a owl:Class ;
+    rdfs:subClassOf :ComputerNetworksTopic ;
+    owl:disjointWith :ComputerNetworksAapplicationsTopic,
+        :ComputerNetworksManagementTopic,
+        :ComputerNetworksMeasurementsTopic,
+        :ComputerNetworksOpticalTopic,
+        :ComputerNetworksSecurityTopic,
+        :ComputerNetworksSensorTopic,
+        :ComputerNetworksSwitchingTopic .
+
+:ComputerNetworksManagementTopic a owl:Class ;
+    rdfs:subClassOf :ComputerNetworksTopic ;
+    owl:disjointWith :ComputerNetworksAapplicationsTopic,
+        :ComputerNetworksEnterpriseTopic,
+        :ComputerNetworksMeasurementsTopic,
+        :ComputerNetworksOpticalTopic,
+        :ComputerNetworksSecurityTopic,
+        :ComputerNetworksSensorTopic,
+        :ComputerNetworksSwitchingTopic .
+
+:ComputerNetworksMeasurementsTopic a owl:Class ;
+    rdfs:subClassOf :ComputerNetworksTopic ;
+    owl:disjointWith :ComputerNetworksAapplicationsTopic,
+        :ComputerNetworksEnterpriseTopic,
+        :ComputerNetworksManagementTopic,
+        :ComputerNetworksOpticalTopic,
+        :ComputerNetworksSecurityTopic,
+        :ComputerNetworksSensorTopic,
+        :ComputerNetworksSwitchingTopic .
+
+:ComputerNetworksOpticalTopic a owl:Class ;
+    rdfs:subClassOf :ComputerNetworksTopic ;
+    owl:disjointWith :ComputerNetworksAapplicationsTopic,
+        :ComputerNetworksEnterpriseTopic,
+        :ComputerNetworksManagementTopic,
+        :ComputerNetworksMeasurementsTopic,
+        :ComputerNetworksSecurityTopic,
+        :ComputerNetworksSensorTopic,
+        :ComputerNetworksSwitchingTopic .
+
+:ComputerNetworksSecurityTopic a owl:Class ;
+    rdfs:subClassOf :ComputerNetworksTopic ;
+    owl:disjointWith :ComputerNetworksAapplicationsTopic,
+        :ComputerNetworksEnterpriseTopic,
+        :ComputerNetworksManagementTopic,
+        :ComputerNetworksMeasurementsTopic,
+        :ComputerNetworksOpticalTopic,
+        :ComputerNetworksSensorTopic,
+        :ComputerNetworksSwitchingTopic .
+
+:ComputerNetworksSensorTopic a owl:Class ;
+    rdfs:subClassOf :ComputerNetworksTopic ;
+    owl:disjointWith :ComputerNetworksAapplicationsTopic,
+        :ComputerNetworksEnterpriseTopic,
+        :ComputerNetworksManagementTopic,
+        :ComputerNetworksMeasurementsTopic,
+        :ComputerNetworksOpticalTopic,
+        :ComputerNetworksSecurityTopic,
+        :ComputerNetworksSwitchingTopic .
+
+:ComputerNetworksSwitchingTopic a owl:Class ;
+    rdfs:subClassOf :ComputerNetworksTopic ;
+    owl:disjointWith :ComputerNetworksAapplicationsTopic,
+        :ComputerNetworksEnterpriseTopic,
+        :ComputerNetworksManagementTopic,
+        :ComputerNetworksMeasurementsTopic,
+        :ComputerNetworksOpticalTopic,
+        :ComputerNetworksSecurityTopic,
+        :ComputerNetworksSensorTopic .
+
+:AcademicEvent a owl:Class ;
+    rdfs:subClassOf :ConferenceEvent ;
+    owl:disjointWith :NonAcademicEvent .
+
+:ReviewForm a owl:Class ;
+    owl:disjointWith :Call,
+        :Conference,
+        :ConferenceEvent,
+        :ConferenceSession,
+        :ContactInformation,
+        :Country,
+        :Document,
+        :Organization,
+        :Person,
+        :PersonalHistory,
+        :Place,
+        :ReviewQuestion,
+        :ReviewRating,
+        :Sponsorship,
+        :Topic .
+
+:ConferenceSession a owl:Class ;
+    owl:disjointWith :Call,
+        :Conference,
+        :ConferenceEvent,
+        :ContactInformation,
+        :Country,
+        :Document,
+        :Organization,
+        :Person,
+        :PersonalHistory,
+        :Place,
+        :ReviewForm,
+        :ReviewQuestion,
+        :ReviewRating,
+        :Sponsorship,
+        :Topic .
+
+:PersonalHistory a owl:Class ;
+    owl:disjointWith :Call,
+        :Conference,
+        :ConferenceEvent,
+        :ConferenceSession,
+        :ContactInformation,
+        :Country,
+        :Document,
+        :Organization,
+        :Person,
+        :Place,
+        :ReviewForm,
+        :ReviewQuestion,
+        :ReviewRating,
+        :Sponsorship,
+        :Topic .
+
+:ReviewQuestion a owl:Class ;
+    owl:disjointWith :Call,
+        :Conference,
+        :ConferenceEvent,
+        :ConferenceSession,
+        :ContactInformation,
+        :Country,
+        :Document,
+        :Organization,
+        :Person,
+        :PersonalHistory,
+        :Place,
+        :ReviewForm,
+        :ReviewRating,
+        :Sponsorship,
+        :Topic .
+
+:ContactInformation a owl:Class ;
+    owl:disjointWith :Call,
+        :Conference,
+        :ConferenceEvent,
+        :ConferenceSession,
+        :Country,
+        :Document,
+        :Organization,
+        :PersonalHistory,
+        :Place,
+        :ReviewForm,
+        :ReviewQuestion,
+        :ReviewRating,
+        :Sponsorship,
+        :Topic .
+
+:Paper a owl:Class ;
+    rdfs:subClassOf :Document ;
+    owl:disjointWith :Conference,
+        :MealMenu,
+        :Programme,
+        :Review,
+        :SlideSet .
+
+:AntennasTopic a owl:Class ;
+    rdfs:subClassOf :Topic ;
+    owl:disjointWith :CADTopic,
+        :CommunicationTheoryTopic,
+        :CommunicationsTopic,
+        :ComputerArchitectureTopic,
+        :ComputerNetworksTopic,
+        :CryptographyTopic,
+        :MedicineTopic,
+        :MicroelectronicsTopic,
+        :MobileComputingTopic,
+        :MultimediaTopic,
+        :OperatingTopicsystems,
+        :ParallelAndDistributedComputingTopic,
+        :PerformanceTopic,
+        :PowerlineTransmissionTopic,
+        :RadioCommunicationsTopic,
+        :SatelliteAndSpaceCommunicationsTopic,
+        :SecurityTopic,
+        :SignalProcessingTopic,
+        :TestOnlyTopic,
+        :WirelessCommunicationsTopic .
+
+:CADTopic a owl:Class ;
+    rdfs:subClassOf :Topic ;
+    owl:disjointWith :AntennasTopic,
+        :CommunicationTheoryTopic,
+        :CommunicationsTopic,
+        :ComputerArchitectureTopic,
+        :ComputerNetworksTopic,
+        :CryptographyTopic,
+        :MedicineTopic,
+        :MicroelectronicsTopic,
+        :MobileComputingTopic,
+        :MultimediaTopic,
+        :OperatingTopicsystems,
+        :ParallelAndDistributedComputingTopic,
+        :PerformanceTopic,
+        :PowerlineTransmissionTopic,
+        :RadioCommunicationsTopic,
+        :SatelliteAndSpaceCommunicationsTopic,
+        :SecurityTopic,
+        :SignalProcessingTopic,
+        :TestOnlyTopic,
+        :WirelessCommunicationsTopic .
+
+:CommunicationTheoryTopic a owl:Class ;
+    rdfs:subClassOf :Topic ;
+    owl:disjointWith :AntennasTopic,
+        :CADTopic,
+        :CommunicationsTopic,
+        :ComputerArchitectureTopic,
+        :ComputerNetworksTopic,
+        :CryptographyTopic,
+        :MedicineTopic,
+        :MicroelectronicsTopic,
+        :MobileComputingTopic,
+        :MultimediaTopic,
+        :OperatingTopicsystems,
+        :ParallelAndDistributedComputingTopic,
+        :PerformanceTopic,
+        :PowerlineTransmissionTopic,
+        :RadioCommunicationsTopic,
+        :SatelliteAndSpaceCommunicationsTopic,
+        :SecurityTopic,
+        :SignalProcessingTopic,
+        :TestOnlyTopic,
+        :WirelessCommunicationsTopic .
+
+:CommunicationsTopic a owl:Class ;
+    rdfs:subClassOf :Topic ;
+    owl:disjointWith :AntennasTopic,
+        :CADTopic,
+        :CommunicationTheoryTopic,
+        :ComputerArchitectureTopic,
+        :ComputerNetworksTopic,
+        :CryptographyTopic,
+        :MedicineTopic,
+        :MicroelectronicsTopic,
+        :MobileComputingTopic,
+        :MultimediaTopic,
+        :OperatingTopicsystems,
+        :ParallelAndDistributedComputingTopic,
+        :PerformanceTopic,
+        :PowerlineTransmissionTopic,
+        :RadioCommunicationsTopic,
+        :SatelliteAndSpaceCommunicationsTopic,
+        :SecurityTopic,
+        :SignalProcessingTopic,
+        :TestOnlyTopic,
+        :WirelessCommunicationsTopic .
+
+:ComputerArchitectureTopic a owl:Class ;
+    rdfs:subClassOf :Topic ;
+    owl:disjointWith :AntennasTopic,
+        :CADTopic,
+        :CommunicationTheoryTopic,
+        :CommunicationsTopic,
+        :ComputerNetworksTopic,
+        :CryptographyTopic,
+        :MedicineTopic,
+        :MicroelectronicsTopic,
+        :MobileComputingTopic,
+        :MultimediaTopic,
+        :OperatingTopicsystems,
+        :ParallelAndDistributedComputingTopic,
+        :PerformanceTopic,
+        :PowerlineTransmissionTopic,
+        :RadioCommunicationsTopic,
+        :SatelliteAndSpaceCommunicationsTopic,
+        :SecurityTopic,
+        :SignalProcessingTopic,
+        :TestOnlyTopic,
+        :WirelessCommunicationsTopic .
+
+:CryptographyTopic a owl:Class ;
+    rdfs:subClassOf :Topic ;
+    owl:disjointWith :AntennasTopic,
+        :CADTopic,
+        :CommunicationTheoryTopic,
+        :CommunicationsTopic,
+        :ComputerArchitectureTopic,
+        :ComputerNetworksTopic,
+        :MedicineTopic,
+        :MicroelectronicsTopic,
+        :MobileComputingTopic,
+        :MultimediaTopic,
+        :OperatingTopicsystems,
+        :ParallelAndDistributedComputingTopic,
+        :PerformanceTopic,
+        :PowerlineTransmissionTopic,
+        :RadioCommunicationsTopic,
+        :SatelliteAndSpaceCommunicationsTopic,
+        :SecurityTopic,
+        :SignalProcessingTopic,
+        :TestOnlyTopic,
+        :WirelessCommunicationsTopic .
+
+:MedicineTopic a owl:Class ;
+    rdfs:subClassOf :Topic ;
+    owl:disjointWith :AntennasTopic,
+        :CADTopic,
+        :CommunicationTheoryTopic,
+        :CommunicationsTopic,
+        :ComputerArchitectureTopic,
+        :ComputerNetworksTopic,
+        :CryptographyTopic,
+        :MicroelectronicsTopic,
+        :MobileComputingTopic,
+        :MultimediaTopic,
+        :OperatingTopicsystems,
+        :ParallelAndDistributedComputingTopic,
+        :PerformanceTopic,
+        :PowerlineTransmissionTopic,
+        :RadioCommunicationsTopic,
+        :SatelliteAndSpaceCommunicationsTopic,
+        :SecurityTopic,
+        :SignalProcessingTopic,
+        :TestOnlyTopic,
+        :WirelessCommunicationsTopic .
+
+:MicroelectronicsTopic a owl:Class ;
+    rdfs:subClassOf :Topic ;
+    owl:disjointWith :AntennasTopic,
+        :CADTopic,
+        :CommunicationTheoryTopic,
+        :CommunicationsTopic,
+        :ComputerArchitectureTopic,
+        :ComputerNetworksTopic,
+        :CryptographyTopic,
+        :MedicineTopic,
+        :MobileComputingTopic,
+        :MultimediaTopic,
+        :OperatingTopicsystems,
+        :ParallelAndDistributedComputingTopic,
+        :PerformanceTopic,
+        :PowerlineTransmissionTopic,
+        :RadioCommunicationsTopic,
+        :SatelliteAndSpaceCommunicationsTopic,
+        :SecurityTopic,
+        :SignalProcessingTopic,
+        :TestOnlyTopic,
+        :WirelessCommunicationsTopic .
+
+:MobileComputingTopic a owl:Class ;
+    rdfs:subClassOf :Topic ;
+    owl:disjointWith :AntennasTopic,
+        :CADTopic,
+        :CommunicationTheoryTopic,
+        :CommunicationsTopic,
+        :ComputerArchitectureTopic,
+        :ComputerNetworksTopic,
+        :CryptographyTopic,
+        :MedicineTopic,
+        :MicroelectronicsTopic,
+        :MultimediaTopic,
+        :OperatingTopicsystems,
+        :ParallelAndDistributedComputingTopic,
+        :PerformanceTopic,
+        :PowerlineTransmissionTopic,
+        :RadioCommunicationsTopic,
+        :SatelliteAndSpaceCommunicationsTopic,
+        :SecurityTopic,
+        :SignalProcessingTopic,
+        :TestOnlyTopic,
+        :WirelessCommunicationsTopic .
+
+:MultimediaTopic a owl:Class ;
+    rdfs:subClassOf :Topic ;
+    owl:disjointWith :AntennasTopic,
+        :CADTopic,
+        :CommunicationTheoryTopic,
+        :CommunicationsTopic,
+        :ComputerArchitectureTopic,
+        :ComputerNetworksTopic,
+        :CryptographyTopic,
+        :MedicineTopic,
+        :MicroelectronicsTopic,
+        :MobileComputingTopic,
+        :OperatingTopicsystems,
+        :ParallelAndDistributedComputingTopic,
+        :PerformanceTopic,
+        :PowerlineTransmissionTopic,
+        :RadioCommunicationsTopic,
+        :SatelliteAndSpaceCommunicationsTopic,
+        :SecurityTopic,
+        :SignalProcessingTopic,
+        :TestOnlyTopic,
+        :WirelessCommunicationsTopic .
+
+:OperatingTopicsystems a owl:Class ;
+    rdfs:subClassOf :Topic ;
+    owl:disjointWith :AntennasTopic,
+        :CADTopic,
+        :CommunicationTheoryTopic,
+        :CommunicationsTopic,
+        :ComputerArchitectureTopic,
+        :ComputerNetworksTopic,
+        :CryptographyTopic,
+        :MedicineTopic,
+        :MicroelectronicsTopic,
+        :MobileComputingTopic,
+        :MultimediaTopic,
+        :ParallelAndDistributedComputingTopic,
+        :PerformanceTopic,
+        :PowerlineTransmissionTopic,
+        :RadioCommunicationsTopic,
+        :SatelliteAndSpaceCommunicationsTopic,
+        :SecurityTopic,
+        :SignalProcessingTopic,
+        :TestOnlyTopic,
+        :WirelessCommunicationsTopic .
+
+:ParallelAndDistributedComputingTopic a owl:Class ;
+    rdfs:subClassOf :Topic ;
+    owl:disjointWith :AntennasTopic,
+        :CADTopic,
+        :CommunicationTheoryTopic,
+        :CommunicationsTopic,
+        :ComputerArchitectureTopic,
+        :ComputerNetworksTopic,
+        :CryptographyTopic,
+        :MedicineTopic,
+        :MicroelectronicsTopic,
+        :MobileComputingTopic,
+        :MultimediaTopic,
+        :OperatingTopicsystems,
+        :PerformanceTopic,
+        :PowerlineTransmissionTopic,
+        :RadioCommunicationsTopic,
+        :SatelliteAndSpaceCommunicationsTopic,
+        :SecurityTopic,
+        :SignalProcessingTopic,
+        :TestOnlyTopic,
+        :WirelessCommunicationsTopic .
+
+:PerformanceTopic a owl:Class ;
+    rdfs:subClassOf :Topic ;
+    owl:disjointWith :AntennasTopic,
+        :CADTopic,
+        :CommunicationTheoryTopic,
+        :CommunicationsTopic,
+        :ComputerArchitectureTopic,
+        :ComputerNetworksTopic,
+        :CryptographyTopic,
+        :MedicineTopic,
+        :MicroelectronicsTopic,
+        :MobileComputingTopic,
+        :MultimediaTopic,
+        :OperatingTopicsystems,
+        :ParallelAndDistributedComputingTopic,
+        :PowerlineTransmissionTopic,
+        :RadioCommunicationsTopic,
+        :SatelliteAndSpaceCommunicationsTopic,
+        :SecurityTopic,
+        :SignalProcessingTopic,
+        :TestOnlyTopic,
+        :WirelessCommunicationsTopic .
+
+:PowerlineTransmissionTopic a owl:Class ;
+    rdfs:subClassOf :Topic ;
+    owl:disjointWith :AntennasTopic,
+        :CADTopic,
+        :CommunicationTheoryTopic,
+        :CommunicationsTopic,
+        :ComputerArchitectureTopic,
+        :ComputerNetworksTopic,
+        :CryptographyTopic,
+        :MedicineTopic,
+        :MicroelectronicsTopic,
+        :MobileComputingTopic,
+        :MultimediaTopic,
+        :OperatingTopicsystems,
+        :ParallelAndDistributedComputingTopic,
+        :PerformanceTopic,
+        :RadioCommunicationsTopic,
+        :SatelliteAndSpaceCommunicationsTopic,
+        :SecurityTopic,
+        :SignalProcessingTopic,
+        :TestOnlyTopic,
+        :WirelessCommunicationsTopic .
+
+:RadioCommunicationsTopic a owl:Class ;
+    rdfs:subClassOf :Topic ;
+    owl:disjointWith :AntennasTopic,
+        :CADTopic,
+        :CommunicationTheoryTopic,
+        :CommunicationsTopic,
+        :ComputerArchitectureTopic,
+        :ComputerNetworksTopic,
+        :CryptographyTopic,
+        :MedicineTopic,
+        :MicroelectronicsTopic,
+        :MobileComputingTopic,
+        :MultimediaTopic,
+        :OperatingTopicsystems,
+        :ParallelAndDistributedComputingTopic,
+        :PerformanceTopic,
+        :PowerlineTransmissionTopic,
+        :SatelliteAndSpaceCommunicationsTopic,
+        :SecurityTopic,
+        :SignalProcessingTopic,
+        :TestOnlyTopic,
+        :WirelessCommunicationsTopic .
+
+:SatelliteAndSpaceCommunicationsTopic a owl:Class ;
+    rdfs:subClassOf :Topic ;
+    owl:disjointWith :AntennasTopic,
+        :CADTopic,
+        :CommunicationTheoryTopic,
+        :CommunicationsTopic,
+        :ComputerArchitectureTopic,
+        :ComputerNetworksTopic,
+        :CryptographyTopic,
+        :MedicineTopic,
+        :MicroelectronicsTopic,
+        :MobileComputingTopic,
+        :MultimediaTopic,
+        :OperatingTopicsystems,
+        :ParallelAndDistributedComputingTopic,
+        :PerformanceTopic,
+        :PowerlineTransmissionTopic,
+        :RadioCommunicationsTopic,
+        :SecurityTopic,
+        :SignalProcessingTopic,
+        :TestOnlyTopic,
+        :WirelessCommunicationsTopic .
+
+:SecurityTopic a owl:Class ;
+    rdfs:subClassOf :Topic ;
+    owl:disjointWith :AntennasTopic,
+        :CADTopic,
+        :CommunicationTheoryTopic,
+        :CommunicationsTopic,
+        :ComputerArchitectureTopic,
+        :ComputerNetworksTopic,
+        :CryptographyTopic,
+        :MedicineTopic,
+        :MicroelectronicsTopic,
+        :MobileComputingTopic,
+        :MultimediaTopic,
+        :OperatingTopicsystems,
+        :ParallelAndDistributedComputingTopic,
+        :PerformanceTopic,
+        :PowerlineTransmissionTopic,
+        :RadioCommunicationsTopic,
+        :SatelliteAndSpaceCommunicationsTopic,
+        :SignalProcessingTopic,
+        :TestOnlyTopic,
+        :WirelessCommunicationsTopic .
+
+:SignalProcessingTopic a owl:Class ;
+    rdfs:subClassOf :Topic ;
+    owl:disjointWith :AntennasTopic,
+        :CADTopic,
+        :CommunicationTheoryTopic,
+        :CommunicationsTopic,
+        :ComputerArchitectureTopic,
+        :ComputerNetworksTopic,
+        :CryptographyTopic,
+        :MedicineTopic,
+        :MicroelectronicsTopic,
+        :MobileComputingTopic,
+        :MultimediaTopic,
+        :OperatingTopicsystems,
+        :ParallelAndDistributedComputingTopic,
+        :PerformanceTopic,
+        :PowerlineTransmissionTopic,
+        :RadioCommunicationsTopic,
+        :SatelliteAndSpaceCommunicationsTopic,
+        :SecurityTopic,
+        :TestOnlyTopic,
+        :WirelessCommunicationsTopic .
+
+:Sponsorship a owl:Class ;
+    owl:disjointWith :Call,
+        :Conference,
+        :ConferenceEvent,
+        :ConferenceSession,
+        :ContactInformation,
+        :Country,
+        :Document,
+        :Organization,
+        :Person,
+        :PersonalHistory,
+        :Place,
+        :ReviewForm,
+        :ReviewQuestion,
+        :ReviewRating,
+        :Topic .
+
+:TestOnlyTopic a owl:Class ;
+    rdfs:subClassOf :Topic ;
+    owl:disjointWith :AntennasTopic,
+        :CADTopic,
+        :CommunicationTheoryTopic,
+        :CommunicationsTopic,
+        :ComputerArchitectureTopic,
+        :ComputerNetworksTopic,
+        :CryptographyTopic,
+        :MedicineTopic,
+        :MicroelectronicsTopic,
+        :MobileComputingTopic,
+        :MultimediaTopic,
+        :OperatingTopicsystems,
+        :ParallelAndDistributedComputingTopic,
+        :PerformanceTopic,
+        :PowerlineTransmissionTopic,
+        :RadioCommunicationsTopic,
+        :SatelliteAndSpaceCommunicationsTopic,
+        :SecurityTopic,
+        :SignalProcessingTopic,
+        :WirelessCommunicationsTopic .
+
+:WirelessCommunicationsTopic a owl:Class ;
+    rdfs:subClassOf :Topic ;
+    owl:disjointWith :AntennasTopic,
+        :CADTopic,
+        :CommunicationTheoryTopic,
+        :CommunicationsTopic,
+        :ComputerArchitectureTopic,
+        :ComputerNetworksTopic,
+        :CryptographyTopic,
+        :MedicineTopic,
+        :MicroelectronicsTopic,
+        :MobileComputingTopic,
+        :MultimediaTopic,
+        :OperatingTopicsystems,
+        :ParallelAndDistributedComputingTopic,
+        :PerformanceTopic,
+        :PowerlineTransmissionTopic,
+        :RadioCommunicationsTopic,
+        :SatelliteAndSpaceCommunicationsTopic,
+        :SecurityTopic,
+        :SignalProcessingTopic,
+        :TestOnlyTopic .
+
+:Organization a owl:Class ;
+    owl:disjointWith :Call,
+        :Conference,
+        :ConferenceEvent,
+        :ConferenceSession,
+        :ContactInformation,
+        :Country,
+        :Document,
+        :Person,
+        :PersonalHistory,
+        :Place,
+        :ReviewForm,
+        :ReviewQuestion,
+        :ReviewRating,
+        :Sponsorship,
+        :Topic .
+
+:Place a owl:Class ;
+    owl:disjointWith :Call,
+        :Conference,
+        :ConferenceEvent,
+        :ConferenceSession,
+        :ContactInformation,
+        :Country,
+        :Document,
+        :Organization,
+        :Person,
+        :PersonalHistory,
+        :ReviewForm,
+        :ReviewQuestion,
+        :ReviewRating,
+        :Sponsorship,
+        :Topic .
+
+:ReviewRating a owl:Class ;
+    owl:disjointWith :Call,
+        :Conference,
+        :ConferenceEvent,
+        :ConferenceSession,
+        :ContactInformation,
+        :Country,
+        :Document,
+        :Organization,
+        :Person,
+        :PersonalHistory,
+        :Place,
+        :ReviewForm,
+        :ReviewQuestion,
+        :Sponsorship,
+        :Topic ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:unionOf ( :AcceptRating :AccpetIfRoomRating :RejectRating :WeekRejectRating ) ] .
+
+:Document a owl:Class ;
+    owl:disjointWith :Call,
+        :Conference,
+        :ConferenceEvent,
+        :ConferenceSession,
+        :ContactInformation,
+        :Country,
+        :Organization,
+        :Person,
+        :PersonalHistory,
+        :Place,
+        :ReviewForm,
+        :ReviewQuestion,
+        :ReviewRating,
+        :Sponsorship,
+        :Topic .
+
+:Call a owl:Class ;
+    owl:disjointWith :Conference,
+        :ConferenceEvent,
+        :ConferenceSession,
+        :ContactInformation,
+        :Country,
+        :Document,
+        :Organization,
+        :Person,
+        :PersonalHistory,
+        :Place,
+        :ReviewForm,
+        :ReviewQuestion,
+        :ReviewRating,
+        :Sponsorship,
+        :Topic .
+
+:ConferenceEvent a owl:Class ;
+    owl:disjointWith :Call,
+        :Conference,
+        :ConferenceSession,
+        :ContactInformation,
+        :Country,
+        :Document,
+        :Organization,
+        :Person,
+        :PersonalHistory,
+        :Place,
+        :ReviewForm,
+        :ReviewQuestion,
+        :ReviewRating,
+        :Sponsorship,
+        :Topic .
+
+:ComputerNetworksTopic a owl:Class ;
+    rdfs:subClassOf :Topic ;
+    owl:disjointWith :AntennasTopic,
+        :CADTopic,
+        :CommunicationTheoryTopic,
+        :CommunicationsTopic,
+        :ComputerArchitectureTopic,
+        :CryptographyTopic,
+        :MedicineTopic,
+        :MicroelectronicsTopic,
+        :MobileComputingTopic,
+        :MultimediaTopic,
+        :OperatingTopicsystems,
+        :ParallelAndDistributedComputingTopic,
+        :PerformanceTopic,
+        :PowerlineTransmissionTopic,
+        :RadioCommunicationsTopic,
+        :SatelliteAndSpaceCommunicationsTopic,
+        :SecurityTopic,
+        :SignalProcessingTopic,
+        :TestOnlyTopic,
+        :WirelessCommunicationsTopic .
+
+:Conference a owl:Class ;
+    rdfs:comment "Conference"^^xsd:string ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:int ;
+            owl:onProperty :startDate ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:int ;
+            owl:onProperty :endDate ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:int ;
+            owl:onProperty :hasCountry ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:int ;
+            owl:onProperty :hasName ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:int ;
+            owl:onProperty :hasTopic ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:int ;
+            owl:onProperty :registrationDueOn ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:int ;
+            owl:onProperty :paperDueOn ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:int ;
+            owl:onProperty :manuscriptDueOn ],
+        owl:Thing ;
+    owl:disjointWith :Call,
+        :ConferenceEvent,
+        :ConferenceSession,
+        :ContactInformation,
+        :Country,
+        :Document,
+        :Organization,
+        :Paper,
+        :Person,
+        :PersonalHistory,
+        :Place,
+        :ReviewForm,
+        :ReviewQuestion,
+        :ReviewRating,
+        :Sponsorship,
+        :Topic .
+
+:Person a owl:Class ;
+    owl:disjointWith :Call,
+        :Conference,
+        :ConferenceEvent,
+        :ConferenceSession,
+        :Country,
+        :Document,
+        :Organization,
+        :PersonalHistory,
+        :Place,
+        :ReviewForm,
+        :ReviewQuestion,
+        :ReviewRating,
+        :Sponsorship,
+        :Topic .
+
+:Topic a owl:Class ;
+    owl:disjointWith :Call,
+        :Conference,
+        :ConferenceEvent,
+        :ConferenceSession,
+        :ContactInformation,
+        :Country,
+        :Document,
+        :Organization,
+        :Person,
+        :PersonalHistory,
+        :Place,
+        :ReviewForm,
+        :ReviewQuestion,
+        :ReviewRating,
+        :Sponsorship .
+
+:Country a owl:Class ;
+    owl:disjointWith :Call,
+        :Conference,
+        :ConferenceEvent,
+        :ConferenceSession,
+        :ContactInformation,
+        :Document,
+        :Organization,
+        :Person,
+        :PersonalHistory,
+        :Place,
+        :ReviewForm,
+        :ReviewQuestion,
+        :ReviewRating,
+        :Sponsorship,
+        :Topic .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( :Argentina :Armenia :Australia :Austria :Azerbaijan :Bahamas :Bahrain :Bangladesh :Belgium :BosniaAndHerzegovina :Botswana :Brazil :Bulgaria :Belarus :Cambodia :Canada :Chile :CocosIslands :DemocraticRepublicOfCongo :China :Colombia :Croatia :Cuba :Cyprus :CzechRepublic :Denmark :Ecuador :Egypt :Estonia :Ethiopia :EuropeanUnion :Finland :France :Georgia :Germany :Ghana :Greece :HongKong :Hungary :Iceland :India :Indonesia :Iran :Iraq :Ireland :Israel :Italy :Japan :Jordan :Kenya :Korea :Kuwait :Lebanon :Latvia :Libya :Lithuania :Luxemburg :Macao :Macedonia :Madagascar :Malaysia :Malta :Mauritius :Mexico :Mongolia :Morocco :Nicaragua :Nepal :Netherlands :NewZealand :Nigeria :NorthKorea :Norway :Oman :Pakistan :Paraguay :Peru :Philippines :Poland :Portugal :PuertoRico :Qatar :Romania :Russia :SanMarino :SaudiArabia :Senegal :SerbiaAndMontenegro :Singapore :Slovakia :Slovenia :SouthAfrica :Spain :SriLanka :Sweden :Switzerland :Syria :Taiwan :Tajikistan :Tanzania :Thailand :Tunisia :Turkey :Turkmenistan :UAE :Ukraine :Uganda :UnitedKingdom :Uruguay :USA :Venezuela :Vietnam :Yemen :Zimbabwe ) .
+

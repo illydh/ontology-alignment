@@ -1,0 +1,1061 @@
+@prefix : <http://iasted#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://iasted> a owl:Ontology .
+
+:Author_attendee_book_registration_fee a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_paid_for ;
+            owl:someValuesFrom :Book_proceeding ],
+        :Registration_fee .
+
+:Author_attendee_cd_registration_fee a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_paid_for ;
+            owl:someValuesFrom :Cd_proceening ],
+        :Registration_fee .
+
+:Author_book_proceedings_included a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :obtain ;
+            owl:someValuesFrom :Book_proceeding ],
+        :Author .
+
+:Author_cd_proceedings_included a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :obtain ;
+            owl:someValuesFrom :Cd_proceening ],
+        :Author .
+
+:Author_information_form a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_sent_after ;
+            owl:someValuesFrom :Deadline_for_notification_of_acceptance ],
+        :Form .
+
+:Bank_transfer a owl:Class ;
+    rdfs:subClassOf :Payment_document .
+
+:Camera_ready_manuscript_deadline a owl:Class ;
+    rdfs:subClassOf :Deadline .
+
+:Cancun a :Conference_city .
+
+:Cheque a owl:Class ;
+    rdfs:subClassOf :Payment_document .
+
+:Chichen_Itza a :Trip_city .
+
+:Coctail_reception a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_designed_for ;
+            owl:someValuesFrom :Delegate ],
+        :Conference_activity .
+
+:Coffee_break a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_designed_for ;
+            owl:someValuesFrom :Delegate ],
+        :Conference_activity .
+
+:Computer a owl:Class ;
+    rdfs:subClassOf :Audiovisual_equipment .
+
+:Conference_airport a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_situated_in ;
+            owl:someValuesFrom :Conference_state ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_situated_in ;
+            owl:someValuesFrom :Conference_city ],
+        :Building .
+
+:Departure_tax a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_designed_for ;
+            owl:someValuesFrom :Departure ],
+        :Tax .
+
+:Dinner_banquet a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_designed_for ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:complementOf :One_day_presenter ] ],
+        :Social_program .
+
+:Double_hotel_room a owl:Class ;
+    rdfs:subClassOf :Hotel_room .
+
+:Fee_for_extra_trip a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_paid_by ;
+            owl:someValuesFrom :Conference_Hiker ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_paid_for ;
+            owl:someValuesFrom :Full_day_tour ],
+        :Fee .
+
+:Hotel_registration_form a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_sent_before ;
+            owl:someValuesFrom :Deadline_hotel_reservation ],
+        :Form .
+
+:Initial_manuscipt a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :go_through ;
+            owl:someValuesFrom :Refusing_manuscript ],
+        :Submission .
+
+:LCD_projector a owl:Class ;
+    rdfs:subClassOf :Audiovisual_equipment .
+
+:Mailing_list a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_designed_for ;
+            owl:someValuesFrom :Delegate ],
+        :Document .
+
+:Main_office a owl:Class ;
+    rdfs:subClassOf :Place .
+
+:Mexico a :Conference_state .
+
+:Modelling a owl:Class ;
+    rdfs:subClassOf :Research .
+
+:One_conference_day a owl:Class ;
+    rdfs:subClassOf :Conference_days .
+
+:Overhead_projector a owl:Class ;
+    rdfs:subClassOf :Audiovisual_equipment .
+
+:PowerPoint_presentation a owl:Class ;
+    rdfs:subClassOf :Presentation .
+
+:Presenter_university a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_situated_in ;
+            owl:someValuesFrom :Presenter_state ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_situated_in ;
+            owl:someValuesFrom :Presenter_city ],
+        :Building .
+
+:Receiving_manuscript a owl:Class ;
+    rdfs:subClassOf :Activity_before_conference .
+
+:Renting a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_connected_with ;
+            owl:someValuesFrom :Car ],
+        :Activity_before_conference .
+
+:Shuttle_bus a owl:Class ;
+    rdfs:subClassOf :Transport_vehicle .
+
+:Simulating a owl:Class ;
+    rdfs:subClassOf :Research .
+
+:Single_hotel_room a owl:Class ;
+    rdfs:subClassOf :Hotel_room .
+
+:Speaker_lecture a owl:Class ;
+    rdfs:subClassOf :Session .
+
+:Submissions_deadline a owl:Class ;
+    rdfs:subClassOf :Deadline .
+
+:Taxi a owl:Class ;
+    rdfs:subClassOf :Transport_vehicle .
+
+:Time_zone a owl:Class .
+
+:Tip a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_paid_in ;
+            owl:someValuesFrom :Conference_restaurant ],
+        :Money .
+
+:Value_added_tax a owl:Class ;
+    rdfs:subClassOf :Tax .
+
+:Van a owl:Class ;
+    rdfs:subClassOf :Transport_vehicle .
+
+:Video_cassette_player a owl:Class ;
+    rdfs:subClassOf :Audiovisual_equipment .
+
+:Video_presentation a owl:Class ;
+    rdfs:subClassOf :Presentation .
+
+:Welcome_address a owl:Class ;
+    rdfs:subClassOf :Conference_activity .
+
+:Worker_lecturer a owl:Class ;
+    rdfs:subClassOf :Lecturer .
+
+:Worker_non_speaker a owl:Class ;
+    rdfs:subClassOf :Non_speaker ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty :pay ;
+            owl:someValuesFrom :Nonauthor_registration_fee ] .
+
+:done_till a owl:DatatypeProperty ;
+    rdfs:domain :Deadline ;
+    rdfs:range xsd:date .
+
+:has_amount_of a owl:DatatypeProperty ;
+    rdfs:domain :Money ;
+    rdfs:range xsd:int .
+
+:is_dated_on a owl:DatatypeProperty ;
+    rdfs:domain :Activity ;
+    rdfs:range xsd:dateTime .
+
+:is_used_for a owl:ObjectProperty ;
+    rdfs:domain :Item ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :Activity :Money ) ] .
+
+:peso a :Currency .
+
+:Accepting_manuscript a owl:Class ;
+    rdfs:subClassOf :Activity_before_conference .
+
+:Car a owl:Class ;
+    rdfs:subClassOf :Transport_vehicle .
+
+:Card a owl:Class ;
+    rdfs:subClassOf :Item .
+
+:Conference_restaurant a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_occupied_by ;
+            owl:someValuesFrom :Delegate ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_situated_in ;
+            owl:someValuesFrom :Conference_city ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_situated_in ;
+            owl:someValuesFrom :Conference_state ],
+        :Building .
+
+:Credit_card a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_designed_for ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:unionOf ( :Fee :Sponzorship :Tax ) ] ],
+        :Card .
+
+:Currency a owl:Class .
+
+:Deadline_for_notification_of_acceptance a owl:Class ;
+    rdfs:subClassOf :Deadline .
+
+:Deadline_hotel_reservation a owl:Class ;
+    rdfs:subClassOf :Deadline .
+
+:Departure a owl:Class ;
+    rdfs:subClassOf :Activity_after_conference .
+
+:Hotel_fee a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_paid_by ;
+            owl:someValuesFrom :Hotel_presenter ],
+        :Fee .
+
+:IASTED_member a owl:Class ;
+    rdfs:subClassOf :Delegate ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty :pay ;
+            owl:someValuesFrom :Memeber_registration_fee ] .
+
+:IASTED_non_member a owl:Class ;
+    rdfs:subClassOf :Delegate ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty :pay ;
+            owl:someValuesFrom :Nonmember_registration_fee ] .
+
+:Introduction a owl:Class ;
+    rdfs:subClassOf :Conference_activity .
+
+:Introduction_of_speaker a owl:Class ;
+    rdfs:subClassOf :Introduction .
+
+:Invitation_letter a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_designed_for ;
+            owl:someValuesFrom :Delegate ],
+        :Document .
+
+:Memeber_registration_fee a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_designed_for ;
+            owl:someValuesFrom :IASTED_member ],
+        :Registration_fee .
+
+:Nonauthor_registration_fee a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_designed_for ;
+            owl:someValuesFrom :Non_speaker ],
+        :Registration_fee .
+
+:Nonmember_registration_fee a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_designed_for ;
+            owl:someValuesFrom :IASTED_non_member ],
+        :Registration_fee .
+
+:One_day_presenter a owl:Class ;
+    rdfs:subClassOf :Delegate ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:int ;
+            owl:onProperty :is_present ] .
+
+:Plenary_lecture a owl:Class ;
+    rdfs:subClassOf :Lecture ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty :is_given_by ;
+            owl:someValuesFrom :Plenary_lecture_speaker ] .
+
+:Plenary_lecture_speaker a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :speak_in ;
+            owl:someValuesFrom :Conference_hall ],
+        :Author ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty :give ;
+            owl:someValuesFrom :Tutorial ] .
+
+:Presenter_house a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_situated_in ;
+            owl:someValuesFrom :Presenter_city ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_situated_in ;
+            owl:someValuesFrom :Presenter_state ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_occupied_by ;
+            owl:someValuesFrom :Delegate ],
+        :Building .
+
+:Record_of_attendance a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_situated_in ;
+            owl:someValuesFrom :Session_room ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_signed_by ;
+            owl:someValuesFrom :Listener ],
+        :Document .
+
+:Refusing_manuscript a owl:Class ;
+    rdfs:subClassOf :Activity_before_conference .
+
+:Registation_deadline a owl:Class ;
+    rdfs:subClassOf :Deadline .
+
+:Registration a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_designed_for ;
+            owl:someValuesFrom :Delegate ],
+        :Conference_activity .
+
+:Registration_form a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_sent_before ;
+            owl:someValuesFrom :Registation_deadline ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_sent_by ;
+            owl:someValuesFrom :Delegate ],
+        :Form .
+
+:Review a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_writen_by ;
+            owl:someValuesFrom :Reviewer ],
+        :Document .
+
+:Reviewer a owl:Class ;
+    rdfs:subClassOf :Speaker ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty :give ;
+            owl:someValuesFrom :Review ] .
+
+:Social_program a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_designed_for ;
+            owl:someValuesFrom :Delegate ],
+        :Conference_activity .
+
+:Sponsor_company_house a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_situated_in ;
+            owl:someValuesFrom :Sponsor_city ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_occupied_by ;
+            owl:someValuesFrom :Sponsor ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_situated_in ;
+            owl:someValuesFrom :Sponsor_state ],
+        :Building .
+
+:Student_lecturer a owl:Class ;
+    rdfs:subClassOf :Lecturer .
+
+:Student_non_speaker a owl:Class ;
+    rdfs:subClassOf :Non_speaker ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty :pay ;
+            owl:someValuesFrom :Student_registration_fee ] .
+
+:Student_registration_fee a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_designed_for ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:unionOf ( :Student_non_speaker :Student_lecturer ) ] ],
+        :Registration_fee .
+
+:Technic_activity a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_given_by ;
+            owl:someValuesFrom :Technical_commitee ],
+        :Conference_activity .
+
+:Technical_commitee a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :go_through ;
+            owl:someValuesFrom :Technic_activity ],
+        :Delegate .
+
+:Transparency a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_prepared_by ;
+            owl:someValuesFrom :Speaker ],
+        :Document .
+
+:Trip_day a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_designed_for ;
+            owl:someValuesFrom :Delegate ],
+        :Time .
+
+:Tutorial a owl:Class ;
+    rdfs:subClassOf :Lecture ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty :is_given_by ;
+            owl:someValuesFrom :Tutorial_speaker ] .
+
+:Tutorial_speaker a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :speak_in ;
+            owl:someValuesFrom :Conference_hall ],
+        :Author ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty :give ;
+            owl:someValuesFrom :Plenary_lecture ] .
+
+:Viza a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_needed_for ;
+            owl:someValuesFrom :Delegate ],
+        :Document .
+
+:is_connected_with a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Activity :Person ) ] ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :Item :Place ) ] .
+
+:is_equipped_by a owl:ObjectProperty ;
+    rdfs:domain :Place ;
+    rdfs:range :Item .
+
+:is_held_after a owl:ObjectProperty ;
+    rdfs:domain :Activity ;
+    rdfs:range :Time .
+
+:is_held_before a owl:ObjectProperty ;
+    rdfs:domain :Activity ;
+    rdfs:range :Time .
+
+:is_made_from a owl:ObjectProperty ;
+    rdfs:domain :Item ;
+    rdfs:range :Item .
+
+:is_paid_in a owl:ObjectProperty ;
+    rdfs:domain :Money ;
+    rdfs:range :Building .
+
+:is_paid_with a owl:ObjectProperty ;
+    rdfs:domain :Money ;
+    rdfs:range :Item .
+
+:is_present a owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :Time .
+
+:is_sent_after a owl:ObjectProperty ;
+    rdfs:domain :Item ;
+    rdfs:range :Time .
+
+:Activity_after_conference a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_held_after ;
+            owl:someValuesFrom :Conference_days ],
+        :Activity .
+
+:Book_proceeding a owl:Class ;
+    rdfs:subClassOf :Publication .
+
+:Brief_introduction_for_Session_chair a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_given_to ;
+            owl:someValuesFrom :Session_chair ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_given_by ;
+            owl:someValuesFrom :Author ],
+        :Document .
+
+:Cd_proceening a owl:Class ;
+    rdfs:subClassOf :Publication .
+
+:Conference_Hiker a owl:Class ;
+    rdfs:subClassOf :Delegate ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty :go_through ;
+            owl:someValuesFrom :Full_day_tour ] .
+
+:Conference_hotel a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_designed_for ;
+            owl:someValuesFrom :Hotel_presenter ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_situated_in ;
+            owl:someValuesFrom :Conference_city ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_situated_in ;
+            owl:someValuesFrom :Conference_state ],
+        :Building .
+
+:Final_manuscript a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :go_through ;
+            owl:someValuesFrom :Accepting_manuscript ],
+        :Submission .
+
+:Full_day_tour a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_held_in ;
+            owl:someValuesFrom :Trip_city ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_designed_for ;
+            owl:someValuesFrom :Delegate ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_held_in ;
+            owl:someValuesFrom :Trip_day ],
+        :Activity_after_conference .
+
+:Hotel_room a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_situated_in ;
+            owl:someValuesFrom :Conference_hotel ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_designed_for ;
+            owl:someValuesFrom :Hotel_presenter ],
+        :Place .
+
+:Lecturer a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :speak_in ;
+            owl:someValuesFrom :Session_room ],
+        :Author ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty :give ;
+            owl:someValuesFrom :Session ] .
+
+:Presentation a owl:Class ;
+    rdfs:subClassOf :Conference_activity .
+
+:Publication a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_made_from ;
+            owl:someValuesFrom :Final_manuscript ],
+        :Item .
+
+:Research a owl:Class ;
+    rdfs:subClassOf :Activity_before_conference .
+
+:Session a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_given_by ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:unionOf ( :Author :Session_chair ) ] ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_held_in ;
+            owl:someValuesFrom :Session_room ],
+        :Lecture .
+
+:Session_chair a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :obtain ;
+            owl:someValuesFrom :Brief_introduction_for_Session_chair ],
+        :Delegate ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty :go_through ;
+            owl:someValuesFrom :Introduction_of_speaker ] .
+
+:Sponsor_city a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_occupied_by ;
+            owl:someValuesFrom :Sponsor ],
+        :City .
+
+:Sponsor_state a owl:Class ;
+    rdfs:subClassOf :State .
+
+:Sponzorship a owl:Class ;
+    rdfs:subClassOf :Money ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty :is_paid_by ;
+            owl:someValuesFrom :Sponsor ] .
+
+:Submission a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_writen_by ;
+            owl:someValuesFrom :Speaker ],
+        :Document .
+
+:Trip_city a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_visited_by ;
+            owl:someValuesFrom :Conference_Hiker ],
+        :City .
+
+:is_given_to a owl:ObjectProperty ;
+    rdfs:domain :Item ;
+    rdfs:range :Person .
+
+:is_needed_for a owl:ObjectProperty ;
+    rdfs:domain :Item ;
+    rdfs:range :Person ;
+    owl:inverseOf :need .
+
+:is_prepared_by a owl:ObjectProperty ;
+    rdfs:domain :Item ;
+    rdfs:range :Person ;
+    owl:inverseOf :prepare .
+
+:is_sent_before a owl:ObjectProperty ;
+    rdfs:domain :Item ;
+    rdfs:range :Time .
+
+:is_sent_by a owl:ObjectProperty ;
+    rdfs:domain :Item ;
+    rdfs:range :Person ;
+    owl:inverseOf :send .
+
+:is_signed_by a owl:ObjectProperty ;
+    rdfs:domain :Item ;
+    rdfs:range :Person ;
+    owl:inverseOf :sign .
+
+:is_used_by a owl:ObjectProperty ;
+    rdfs:domain :Item ;
+    rdfs:range :Person .
+
+:need a owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :Item ;
+    owl:inverseOf :is_needed_for .
+
+:prepare a owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :Item ;
+    owl:inverseOf :is_prepared_by .
+
+:send a owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :Item ;
+    owl:inverseOf :is_sent_by .
+
+:sign a owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :Item ;
+    owl:inverseOf :is_signed_by .
+
+:write a owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :Item ;
+    owl:inverseOf :is_writen_by .
+
+:Conference_building a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_situated_in ;
+            owl:someValuesFrom :Conference_state ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_situated_in ;
+            owl:someValuesFrom :Conference_city ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_occupied_by ;
+            owl:someValuesFrom :Delegate ],
+        :Building .
+
+:Conference_hall a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_situated_in ;
+            owl:someValuesFrom :Conference_building ],
+        :Place .
+
+:Form a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_given_to ;
+            owl:someValuesFrom :Delegate ],
+        :Document .
+
+:Hotel_presenter a owl:Class ;
+    rdfs:subClassOf [ a owl:Class ;
+            owl:intersectionOf ( [ a owl:Restriction ;
+                        owl:onProperty :occupy ;
+                        owl:someValuesFrom :Conference_hotel ] [ a owl:Restriction ;
+                        owl:onProperty :pay ;
+                        owl:someValuesFrom :Hotel_fee ] ) ],
+        :Delegate .
+
+:Listener a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :sign ;
+            owl:someValuesFrom :Record_of_attendance ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_present_in ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:unionOf ( :Session_room :Conference_hall ) ] ],
+        :Delegate .
+
+:Payment_document a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_designed_for ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:unionOf ( :Fee :Tax ) ] ],
+        :Document .
+
+:Presenter_city a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_occupied_by ;
+            owl:someValuesFrom :Delegate ],
+        :City .
+
+:Presenter_state a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_occupied_by ;
+            owl:someValuesFrom :Delegate ],
+        :State .
+
+:Sponsor a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :occupy ;
+            owl:someValuesFrom :Sponsor_company_house ],
+        [ a owl:Restriction ;
+            owl:onProperty :occupy ;
+            owl:someValuesFrom :Sponsor_state ],
+        [ a owl:Restriction ;
+            owl:onProperty :occupy ;
+            owl:someValuesFrom :Sponsor_city ],
+        :Person ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty :give ;
+            owl:someValuesFrom :Sponzorship ] .
+
+:is_present_in a owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :Time :Place ) ] .
+
+:is_visited_by a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :State :City :Building ) ] ;
+    rdfs:range :Person .
+
+:is_writen_by a owl:ObjectProperty ;
+    rdfs:domain :Item ;
+    rdfs:range :Person ;
+    owl:inverseOf :write .
+
+:speak_in a owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :Place :Time ) ] .
+
+:Lecture a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_designed_for ;
+            owl:someValuesFrom :Listener ],
+        :Conference_activity .
+
+:Non_speaker a owl:Class ;
+    rdfs:subClassOf :Delegate ;
+    owl:disjointWith :Speaker .
+
+:Tax a owl:Class ;
+    rdfs:subClassOf :Money .
+
+:Transport_vehicle a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_used_by ;
+            owl:someValuesFrom :Delegate ],
+        :Item .
+
+:is_paid_for a owl:ObjectProperty ;
+    rdfs:domain :Money ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :Activity :Item ) ] .
+
+:obtain a owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :Item .
+
+:Activity_before_conference a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_held_before ;
+            owl:someValuesFrom :Conference_days ],
+        :Activity .
+
+:Audiovisual_equipment a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_situated_in ;
+            owl:someValuesFrom :Session_room ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_used_by ;
+            owl:someValuesFrom :Speaker ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_designed_for ;
+            owl:someValuesFrom :Listener ],
+        :Item .
+
+:Conference_days a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_designed_for ;
+            owl:someValuesFrom :Delegate ],
+        :Time .
+
+:Fee a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_paid_with ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:unionOf ( :Credit_card :Payment_document ) ] ],
+        :Money .
+
+:Session_room a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_situated_in ;
+            owl:someValuesFrom :Conference_building ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_equipped_by ;
+            owl:someValuesFrom :Audiovisual_equipment ],
+        :Place .
+
+:is_held_in a owl:ObjectProperty ;
+    rdfs:domain :Activity ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :Time :Place ) ] .
+
+:is_paid_by a owl:ObjectProperty ;
+    rdfs:domain :Money ;
+    rdfs:range :Person ;
+    owl:inverseOf :pay .
+
+:Conference_city a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_visited_by ;
+            owl:someValuesFrom :Delegate ],
+        :City .
+
+:Deadline a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_designed_for ;
+            owl:someValuesFrom :Delegate ],
+        :Time .
+
+:Speaker a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :give ;
+            owl:someValuesFrom :Lecture ],
+        [ a owl:Restriction ;
+            owl:onProperty :write ;
+            owl:someValuesFrom :Final_manuscript ],
+        :Delegate ;
+    owl:disjointWith :Non_speaker .
+
+:go_through a owl:ObjectProperty ;
+    rdfs:domain :Item ;
+    rdfs:range :Activity .
+
+:is_given_by a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Item :Activity ) ] ;
+    rdfs:range :Person ;
+    owl:inverseOf :give .
+
+:Author a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :give ;
+            owl:someValuesFrom :Brief_introduction_for_Session_chair ],
+        [ a owl:Restriction ;
+            owl:onProperty :prepare ;
+            owl:someValuesFrom :Transparency ],
+        :Speaker .
+
+:Conference_state a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_visited_by ;
+            owl:someValuesFrom :Delegate ],
+        :State .
+
+:Registration_fee a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_paid_by ;
+            owl:someValuesFrom :Delegate ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_paid_for ;
+            owl:someValuesFrom :Conference_activity ],
+        :Fee .
+
+:pay a owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :Money ;
+    owl:inverseOf :is_paid_by .
+
+:give a owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :Item :Activity ) ] ;
+    owl:inverseOf :is_given_by .
+
+:is_occupied_by a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Building :State :City ) ] ;
+    rdfs:range :Person ;
+    owl:inverseOf :occupy .
+
+:occupy a owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :Building :State :City ) ] ;
+    owl:inverseOf :is_occupied_by .
+
+:State a owl:Class .
+
+:City a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_situated_in ;
+            owl:someValuesFrom :State ],
+        owl:Thing .
+
+:Conference_activity a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_held_in ;
+            owl:someValuesFrom :Conference_days ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_held_in ;
+            owl:someValuesFrom :Conference_state ],
+        :Activity .
+
+:Document a owl:Class ;
+    rdfs:subClassOf :Item .
+
+:Money a owl:Class .
+
+:Building a owl:Class ;
+    rdfs:subClassOf :Place .
+
+:Time a owl:Class .
+
+:Activity a owl:Class .
+
+:Place a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :is_situated_in ;
+            owl:someValuesFrom :Conference_state ],
+        [ a owl:Restriction ;
+            owl:onProperty :is_situated_in ;
+            owl:someValuesFrom :Conference_city ],
+        owl:Thing .
+
+:is_designed_for a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Activity :Money :Time ) ] ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :Person :Activity ) ] .
+
+:is_situated_in a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Place :City :Building ) ] ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :State :Place :Building :City ) ] .
+
+:Person a owl:Class .
+
+:Delegate a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :pay ;
+            owl:someValuesFrom :Registration_fee ],
+        [ a owl:Restriction ;
+            owl:onProperty :need ;
+            owl:someValuesFrom :Viza ],
+        [ a owl:Restriction ;
+            owl:onProperty :occupy ;
+            owl:someValuesFrom :Presenter_state ],
+        [ a owl:Restriction ;
+            owl:onProperty :occupy ;
+            owl:someValuesFrom :Presenter_city ],
+        [ a owl:Restriction ;
+            owl:onProperty :occupy ;
+            owl:someValuesFrom :Presenter_house ],
+        [ a owl:Restriction ;
+            owl:onProperty :obtain ;
+            owl:someValuesFrom :Invitation_letter ],
+        [ a owl:Restriction ;
+            owl:onProperty :send ;
+            owl:someValuesFrom :Registration_form ],
+        :Person ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( [ a owl:Restriction ;
+                        owl:onProperty :go_through ;
+                        owl:someValuesFrom :Registration ] [ a owl:Restriction ;
+                        owl:onProperty :is_present_in ;
+                        owl:someValuesFrom :Conference_days ] [ a owl:Restriction ;
+                        owl:onProperty :is_present_in ;
+                        owl:someValuesFrom :Conference_building ] ) ] .
+
+:Item a owl:Class .
+
+[] a owl:Class ;
+    owl:unionOf ( :Person :Item ) .
+
+[] a owl:Class ;
+    owl:unionOf ( :Time :Place ) .
+
+[] a owl:Class ;
+    owl:unionOf ( :Activity :Money ) .
+
+[] a owl:Class ;
+    owl:unionOf ( :Item :Activity ) .
+
+[] a owl:Class ;
+    owl:unionOf ( :Place :Time ) .
+
+[] a owl:Class ;
+    owl:unionOf ( :Item :Place ) .
+
+[] a owl:Class ;
+    owl:unionOf ( :Place :Time ) .
+
+[] a owl:Class ;
+    owl:unionOf ( :State :Building :City :Place ) .
+
+[] a owl:Class ;
+    owl:unionOf ( :Place :Time ) .
+

@@ -1,0 +1,537 @@
+@prefix : <http://confOf#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://confOf> a owl:Ontology .
+
+:Administrator a owl:Class ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:subClassOf :Person .
+
+:Assistant a owl:Class ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:subClassOf :Person .
+
+:Chair_PC a owl:Class ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:subClassOf :Person .
+
+:Member a owl:Class ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:subClassOf :Participant .
+
+:Regular a owl:Class ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:subClassOf :Participant .
+
+:Science_Worker a owl:Class ;
+    rdfs:comment "confTool"^^xsd:string,
+        "price category - science worker"^^xsd:string ;
+    rdfs:subClassOf :Person .
+
+:Student a owl:Class ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:subClassOf :Participant .
+
+:Volunteer a owl:Class ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:subClassOf :Person .
+
+:earlyRegistration a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain :Participant ;
+    rdfs:range xsd:boolean .
+
+:ends_on a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:domain :Event ;
+    rdfs:range xsd:string .
+
+:follows a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:domain :Administrative_event ;
+    rdfs:range :Administrative_event .
+
+:hasAdministrativeEvent a owl:ObjectProperty ;
+    rdfs:domain :Working_event ;
+    rdfs:range :Administrative_event .
+
+:hasFax a owl:DatatypeProperty ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string .
+
+:hasHomePage a owl:DatatypeProperty ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string .
+
+:hasPhone a owl:DatatypeProperty ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string .
+
+:hasVAT a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "confTool"^^xsd:string,
+        """value added tax
+"""^^xsd:string ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Social_event :Working_event ) ] ;
+    rdfs:range xsd:string .
+
+:has_short_title a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Social_event :Working_event ) ] ;
+    rdfs:range xsd:string .
+
+:maxChoice a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment """confTool
+"""^^xsd:string ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Social_event :Working_event ) ] ;
+    rdfs:range xsd:positiveInteger .
+
+:minChoice a owl:DatatypeProperty ;
+    rdfs:comment """confTool
+"""^^xsd:string ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Social_event :Working_event ) ] ;
+    rdfs:range xsd:positiveInteger .
+
+:remark a owl:DatatypeProperty ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:domain :Contribution ;
+    rdfs:range xsd:string .
+
+:starts_on a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:domain :Event ;
+    rdfs:range xsd:string .
+
+:Company a owl:Class ;
+    rdfs:subClassOf :Organization ;
+    owl:disjointWith :University .
+
+:Scholar a owl:Class ;
+    rdfs:comment "confTool"^^xsd:string,
+        "price category - scholar"^^xsd:string ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :studyAt ;
+            owl:someValuesFrom :University ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :University ;
+            owl:onProperty :studyAt ],
+        :Person .
+
+:abstract a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:domain :Contribution ;
+    rdfs:range xsd:string .
+
+:contactEmail a owl:DatatypeProperty ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:domain :Contribution ;
+    rdfs:range xsd:string .
+
+:hasCity a owl:ObjectProperty ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Organization :Person ) ] ;
+    rdfs:range :City .
+
+:hasCountry a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Organization :Person ) ] ;
+    rdfs:range :Country .
+
+:hasEmail a owl:DatatypeProperty ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string .
+
+:hasFirstName a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "confTool"^^xsd:string,
+        "involved middle name"^^xsd:string ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string .
+
+:hasKeyword a owl:DatatypeProperty ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:domain :Contribution ;
+    rdfs:range xsd:string .
+
+:hasPostalCode a owl:DatatypeProperty ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Person :Organization ) ] ;
+    rdfs:range xsd:string .
+
+:hasStreet a owl:DatatypeProperty ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Person :Organization ) ] ;
+    rdfs:range xsd:string .
+
+:hasSurname a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string .
+
+:hasTitle a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:domain :Contribution ;
+    rdfs:range xsd:string .
+
+:parallel_with a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:domain :Administrative_event ;
+    rdfs:range :Administrative_event ;
+    owl:inverseOf :parallel_with .
+
+:writtenBy a owl:ObjectProperty ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:domain :Contribution ;
+    rdfs:range :Author ;
+    owl:inverseOf :writes .
+
+:Author a owl:Class ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom :Contribution ;
+            owl:onProperty :writes ],
+        [ a owl:Restriction ;
+            owl:onProperty :writes ;
+            owl:someValuesFrom :Contribution ],
+        :Person .
+
+:Banquet a owl:Class ;
+    rdfs:subClassOf :Social_event ;
+    owl:disjointWith :Reception,
+        :Trip .
+
+:Conference a owl:Class ;
+    rdfs:subClassOf :Working_event ;
+    owl:disjointWith :Tutorial,
+        :Workshop .
+
+:Member_PC a owl:Class ;
+    rdfs:comment "Reviewer"^^xsd:string,
+        "confTool"^^xsd:string ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom :Contribution ;
+            owl:onProperty :reviewes ],
+        [ a owl:Restriction ;
+            owl:onProperty :expertOn ;
+            owl:someValuesFrom :Topic ],
+        [ a owl:Restriction ;
+            owl:onProperty :reviewes ;
+            owl:someValuesFrom :Contribution ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :Topic ;
+            owl:onProperty :expertOn ],
+        :Person .
+
+:Paper a owl:Class ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:subClassOf :Contribution ;
+    owl:disjointWith :Poster,
+        :Short_paper .
+
+:Poster a owl:Class ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:subClassOf :Contribution ;
+    owl:disjointWith :Paper,
+        :Short_paper .
+
+:Reception a owl:Class ;
+    rdfs:subClassOf :Social_event ;
+    owl:disjointWith :Banquet,
+        :Trip .
+
+:Short_paper a owl:Class ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:subClassOf :Contribution ;
+    owl:disjointWith :Paper,
+        :Poster .
+
+:Trip a owl:Class ;
+    rdfs:subClassOf :Social_event ;
+    owl:disjointWith :Banquet,
+        :Reception .
+
+:Tutorial a owl:Class ;
+    rdfs:subClassOf :Working_event ;
+    owl:disjointWith :Conference,
+        :Workshop .
+
+:Workshop a owl:Class ;
+    rdfs:subClassOf :Working_event ;
+    owl:disjointWith :Conference,
+        :Tutorial .
+
+:dealsWith a owl:ObjectProperty ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:domain :Contribution ;
+    rdfs:range :Topic .
+
+:defaultChoice a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Social_event :Working_event ) ] ;
+    rdfs:range xsd:positiveInteger .
+
+:employedBy a owl:ObjectProperty ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:domain :Person ;
+    rdfs:range :Organization .
+
+:expertOn a owl:ObjectProperty ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:domain :Member_PC ;
+    rdfs:range :Topic .
+
+:hasTopic a owl:ObjectProperty ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:domain :Working_event ;
+    rdfs:range :Topic .
+
+:has_title a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Social_event :Working_event ) ] ;
+    rdfs:range xsd:string .
+
+:location a owl:DatatypeProperty ;
+    rdfs:comment "confTool"^^xsd:string,
+        "where the event is being held"^^xsd:string ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Social_event :Working_event ) ] ;
+    rdfs:range xsd:string .
+
+:reviewes a owl:ObjectProperty ;
+    rdfs:domain :Member_PC ;
+    rdfs:range :Contribution .
+
+:studyAt a owl:ObjectProperty ;
+    rdfs:domain :Scholar ;
+    rdfs:range :University .
+
+:writes a owl:ObjectProperty ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:domain :Author ;
+    rdfs:range :Contribution ;
+    owl:inverseOf :writtenBy .
+
+:Camera_Ready_event a owl:Class ;
+    rdfs:comment "Final upload of accepted contributions"^^xsd:string,
+        "confTool"^^xsd:string ;
+    rdfs:subClassOf :Administrative_event ;
+    owl:disjointWith :Registration_of_participants_event,
+        :Reviewing_event,
+        :Reviewing_results_event,
+        :Submission_event .
+
+:Participant a owl:Class ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:subClassOf :Person .
+
+:Registration_of_participants_event a owl:Class ;
+    rdfs:comment "Registration of new ConfTool users"^^xsd:string,
+        "confTool"^^xsd:string ;
+    rdfs:subClassOf :Administrative_event ;
+    owl:disjointWith :Camera_Ready_event,
+        :Reviewing_event,
+        :Reviewing_results_event,
+        :Submission_event .
+
+:Reviewing_event a owl:Class ;
+    rdfs:comment "Reviewing procedure for submitted contributions"^^xsd:string,
+        "confTool"^^xsd:string ;
+    rdfs:subClassOf :Administrative_event ;
+    owl:disjointWith :Camera_Ready_event,
+        :Registration_of_participants_event,
+        :Reviewing_results_event,
+        :Submission_event .
+
+:Reviewing_results_event a owl:Class ;
+    rdfs:comment "Results of the reviewing procedures, accessable to authors"^^xsd:string,
+        "confTool"^^xsd:string ;
+    rdfs:subClassOf :Administrative_event ;
+    owl:disjointWith :Camera_Ready_event,
+        :Registration_of_participants_event,
+        :Reviewing_event,
+        :Submission_event .
+
+:Submission_event a owl:Class ;
+    rdfs:comment "Submission of contributions"^^xsd:string,
+        "confTool"^^xsd:string ;
+    rdfs:subClassOf :Administrative_event ;
+    owl:disjointWith :Camera_Ready_event,
+        :Registration_of_participants_event,
+        :Reviewing_event,
+        :Reviewing_results_event .
+
+:University a owl:Class ;
+    rdfs:subClassOf :Organization ;
+    owl:disjointWith :Company .
+
+:City a owl:Class ;
+    owl:disjointWith :Contribution,
+        :Event,
+        :Organization,
+        :Person,
+        :Topic .
+
+:Country a owl:Class ;
+    owl:disjointWith :Contribution,
+        :Event,
+        :Organization,
+        :Person,
+        :Topic .
+
+:Event a owl:Class ;
+    rdfs:comment "confTool"^^xsd:string ;
+    owl:disjointWith :City,
+        :Contribution,
+        :Country,
+        :Organization,
+        :Person,
+        :Topic .
+
+:Administrative_event a owl:Class ;
+    rdfs:subClassOf :Event ;
+    owl:disjointWith :Social_event,
+        :Working_event .
+
+:Social_event a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:int ;
+            owl:onProperty :has_title ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:int ;
+            owl:onProperty :location ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:int ;
+            owl:onProperty :defaultChoice ],
+        :Event ;
+    owl:disjointWith :Administrative_event,
+        :Working_event .
+
+:Working_event a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:int ;
+            owl:onProperty :location ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:int ;
+            owl:onProperty :defaultChoice ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :Topic ;
+            owl:onProperty :hasTopic ],
+        [ a owl:Restriction ;
+            owl:onProperty :hasTopic ;
+            owl:someValuesFrom :Topic ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:int ;
+            owl:onProperty :has_title ],
+        :Event ;
+    owl:disjointWith :Administrative_event,
+        :Social_event .
+
+:Organization a owl:Class ;
+    owl:disjointWith :City,
+        :Contribution,
+        :Country,
+        :Event,
+        :Person,
+        :Topic .
+
+:Topic a owl:Class ;
+    rdfs:comment "confTool"^^xsd:string ;
+    owl:disjointWith :City,
+        :Contribution,
+        :Country,
+        :Event,
+        :Organization,
+        :Person .
+
+:Contribution a owl:Class ;
+    rdfs:comment "confTool"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:int ;
+            owl:onProperty :contactEmail ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:int ;
+            owl:onProperty :hasKeyword ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :Topic ;
+            owl:onProperty :dealsWith ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:int ;
+            owl:onProperty :abstract ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:int ;
+            owl:onProperty :hasTitle ],
+        [ a owl:Restriction ;
+            owl:onProperty :dealsWith ;
+            owl:someValuesFrom :Topic ],
+        owl:Thing ;
+    owl:disjointWith :City,
+        :Country,
+        :Event,
+        :Organization,
+        :Person,
+        :Topic .
+
+:Person a owl:Class ;
+    rdfs:comment "confTool"^^xsd:string ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :employedBy ;
+            owl:someValuesFrom :Organization ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:int ;
+            owl:onProperty :hasEmail ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:int ;
+            owl:onProperty :hasFirstName ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :Organization ;
+            owl:onProperty :employedBy ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:int ;
+            owl:onProperty :hasStreet ],
+        [ a owl:Restriction ;
+            owl:onProperty :hasCountry ;
+            owl:someValuesFrom :Country ],
+        [ a owl:Restriction ;
+            owl:onProperty :hasCity ;
+            owl:someValuesFrom :City ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:int ;
+            owl:onProperty :hasSurname ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:int ;
+            owl:onProperty :hasPostalCode ],
+        owl:Thing ;
+    owl:disjointWith :City,
+        :Contribution,
+        :Country,
+        :Event,
+        :Organization,
+        :Topic .
+

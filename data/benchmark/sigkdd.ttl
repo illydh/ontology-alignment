@@ -1,0 +1,313 @@
+@prefix : <http://sigkdd#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://sigkdd> a owl:Ontology .
+
+:Abstract a owl:Class ;
+    rdfs:subClassOf :Document ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty :submit_until ;
+            owl:someValuesFrom :Deadline_Abstract_Submission ] .
+
+:Author_of_paper a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :award ;
+            owl:someValuesFrom :Best_Applications_Paper_Award ],
+        [ a owl:Restriction ;
+            owl:onProperty :award ;
+            owl:someValuesFrom :Best_Research_Paper_Award ],
+        :Author .
+
+:Author_of_paper_student a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :award ;
+            owl:someValuesFrom :Best_Student_Paper_Award ],
+        :Author .
+
+:Best_Paper_Awards_Committee a owl:Class ;
+    rdfs:subClassOf :Committee .
+
+:Best_Student_Paper_Supporter a owl:Class ;
+    rdfs:subClassOf :Sponzor .
+
+:Bronze_Supporter a owl:Class ;
+    rdfs:subClassOf :Sponzor .
+
+:City_of_conference a owl:DatatypeProperty ;
+    rdfs:domain :Conference ;
+    rdfs:range xsd:string .
+
+:Conference_hall a owl:Class ;
+    rdfs:subClassOf :Place .
+
+:Currency a owl:DatatypeProperty ;
+    rdfs:domain :Registration_fee ;
+    rdfs:range xsd:string .
+
+:Date a owl:DatatypeProperty ;
+    rdfs:domain :Deadline ;
+    rdfs:range xsd:dateTime .
+
+:E-mail a owl:DatatypeProperty ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string .
+
+:End_of_conference a owl:DatatypeProperty ;
+    rdfs:domain :Conference ;
+    rdfs:range xsd:dateTime .
+
+:Exhibitor a owl:Class ;
+    rdfs:subClassOf :Sponzor .
+
+:General_Chair a owl:Class ;
+    rdfs:subClassOf :Organizator .
+
+:Gold_Supporter a owl:Class ;
+    rdfs:subClassOf :Sponzor .
+
+:Invited_Speaker a owl:Class ;
+    rdfs:subClassOf :Speaker .
+
+:Listener a owl:Class ;
+    rdfs:subClassOf :Person .
+
+:Main_office a owl:Class ;
+    rdfs:subClassOf :Place .
+
+:Name a owl:DatatypeProperty ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string .
+
+:Name_of_conference a owl:DatatypeProperty ;
+    rdfs:domain :Conference ;
+    rdfs:range xsd:string .
+
+:Name_of_sponsor a owl:DatatypeProperty ;
+    rdfs:domain :Sponzor ;
+    rdfs:range xsd:string .
+
+:Nation a owl:DatatypeProperty ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string .
+
+:Organizing_Committee a owl:Class ;
+    rdfs:subClassOf :Committee .
+
+:Organizing_Committee_member a owl:Class ;
+    rdfs:subClassOf :Organizator .
+
+:Platinum_Supporter a owl:Class ;
+    rdfs:subClassOf :Sponzor .
+
+:Price a owl:DatatypeProperty ;
+    rdfs:domain :Registration_fee ;
+    rdfs:range xsd:int .
+
+:Program_Chair a owl:Class ;
+    rdfs:subClassOf :Organizator .
+
+:Program_Committee a owl:Class ;
+    rdfs:subClassOf :Committee .
+
+:Program_Committee_member a owl:Class ;
+    rdfs:subClassOf :Organizator .
+
+:Registration_Non-Member a owl:Class ;
+    rdfs:subClassOf :Registration_fee .
+
+:Registration_SIGKDD_Member a owl:Class ;
+    rdfs:subClassOf :Registration_fee .
+
+:Registration_SIGMOD_Member a owl:Class ;
+    rdfs:subClassOf :Registration_fee .
+
+:Registration_Student a owl:Class ;
+    rdfs:subClassOf :Registration_fee .
+
+:Review a owl:Class ;
+    rdfs:subClassOf :Document .
+
+:Silver_Supporter a owl:Class ;
+    rdfs:subClassOf :Sponzor .
+
+:Start_of_conference a owl:DatatypeProperty ;
+    rdfs:domain :Conference ;
+    rdfs:range xsd:dateTime .
+
+:Webmaster a owl:Class ;
+    rdfs:subClassOf :Organizator .
+
+:obtain a owl:ObjectProperty ;
+    rdfs:domain :Author ;
+    rdfs:range :Award .
+
+:Best_Applications_Paper_Award a owl:Class ;
+    rdfs:subClassOf :Award .
+
+:Best_Research_Paper_Award a owl:Class ;
+    rdfs:subClassOf :Award .
+
+:Best_Student_Paper_Award a owl:Class ;
+    rdfs:subClassOf :Award .
+
+:Deadline_Abstract_Submission a owl:Class ;
+    rdfs:subClassOf :Deadline .
+
+:Deadline_Paper_Submission a owl:Class ;
+    rdfs:subClassOf :Deadline .
+
+:Hotel a owl:Class ;
+    rdfs:subClassOf :Place .
+
+:Sponzor_fee a owl:Class ;
+    rdfs:subClassOf :Fee .
+
+:can_stay_in a owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :Place .
+
+:designed_by a owl:ObjectProperty ;
+    rdfs:domain :Deadline ;
+    rdfs:range :ACM_SIGKDD ;
+    owl:inverseOf :design .
+
+:holded_by a owl:ObjectProperty ;
+    rdfs:domain :Conference ;
+    rdfs:range :ACM_SIGKDD ;
+    owl:inverseOf :hold .
+
+:notification_until a owl:ObjectProperty ;
+    rdfs:domain :Author ;
+    rdfs:range :Deadline_Author_notification .
+
+:payed_by a owl:ObjectProperty ;
+    rdfs:domain :Registration_fee ;
+    rdfs:range :Person ;
+    owl:inverseOf :pay .
+
+:presentationed_by a owl:ObjectProperty ;
+    rdfs:domain :Document ;
+    rdfs:range :Speaker ;
+    owl:inverseOf :presentation .
+
+:searched_by a owl:ObjectProperty ;
+    rdfs:domain :Sponzor ;
+    rdfs:range :ACM_SIGKDD ;
+    owl:inverseOf :search .
+
+:submit a owl:ObjectProperty ;
+    rdfs:domain :Author ;
+    rdfs:range :Paper .
+
+:Deadline_Author_notification a owl:Class ;
+    rdfs:subClassOf :Deadline .
+
+:Fee a owl:Class .
+
+:Paper a owl:Class ;
+    rdfs:subClassOf :Document ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty :submit_until ;
+            owl:someValuesFrom :Deadline_Paper_Submission ] .
+
+:awarded_by a owl:ObjectProperty ;
+    rdfs:domain :Award ;
+    owl:inverseOf :award .
+
+:design a owl:ObjectProperty ;
+    rdfs:domain :ACM_SIGKDD ;
+    rdfs:range :Deadline ;
+    owl:inverseOf :designed_by .
+
+:hold a owl:ObjectProperty ;
+    rdfs:domain :ACM_SIGKDD ;
+    rdfs:range :Conference ;
+    owl:inverseOf :holded_by .
+
+:presentation a owl:ObjectProperty ;
+    rdfs:domain :Speaker ;
+    rdfs:range :Document ;
+    owl:inverseOf :presentationed_by .
+
+:search a owl:ObjectProperty ;
+    rdfs:domain :ACM_SIGKDD ;
+    rdfs:range :Sponzor ;
+    owl:inverseOf :searched_by .
+
+:submit_until a owl:ObjectProperty ;
+    rdfs:domain :Document ;
+    rdfs:range :Deadline .
+
+:Committee a owl:Class .
+
+:pay a owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :Registration_fee ;
+    owl:inverseOf :payed_by .
+
+:Place a owl:Class .
+
+:Speaker a owl:Class ;
+    rdfs:subClassOf :Person ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty :presentation ;
+            owl:someValuesFrom :Document ] .
+
+:award a owl:ObjectProperty ;
+    rdfs:range :Award ;
+    owl:inverseOf :awarded_by .
+
+:Author a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :notification_until ;
+            owl:someValuesFrom :Deadline_Author_notification ],
+        :Speaker ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty :submit ;
+            owl:someValuesFrom :Paper ] .
+
+:ACM_SIGKDD a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :hold ;
+            owl:someValuesFrom :Conference ],
+        [ a owl:Restriction ;
+            owl:onProperty :design ;
+            owl:someValuesFrom :Deadline ],
+        [ a owl:Restriction ;
+            owl:onProperty :search ;
+            owl:someValuesFrom :Sponzor ],
+        owl:Thing .
+
+:Award a owl:Class ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty :awarded_by ;
+            owl:someValuesFrom :Organizator ] .
+
+:Organizator a owl:Class ;
+    rdfs:subClassOf :Person .
+
+:Conference a owl:Class .
+
+:Document a owl:Class .
+
+:Deadline a owl:Class .
+
+:Person a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :can_stay_in ;
+            owl:someValuesFrom :Hotel ],
+        owl:Thing ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty :pay ;
+            owl:someValuesFrom :Registration_fee ] .
+
+:Registration_fee a owl:Class ;
+    rdfs:subClassOf :Fee .
+
+:Sponzor a owl:Class ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty :pay ;
+            owl:someValuesFrom :Sponzor_fee ] .
+

@@ -1,0 +1,586 @@
+@prefix : <http://ekaw#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://ekaw> a owl:Ontology .
+
+:Agency_Staff_Member a owl:Class ;
+    rdfs:subClassOf :Person .
+
+:Conference_Banquet a owl:Class ;
+    rdfs:subClassOf :Social_Event .
+
+:Conference_Proceedings a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:unionOf ( :Conference_Paper :Invited_Talk_Abstract ) ] ;
+            owl:onProperty :volumeContainsPaper ],
+        :Proceedings .
+
+:Conference_Trip a owl:Class ;
+    rdfs:subClassOf :Social_Event .
+
+:Demo_Chair a owl:Class ;
+    rdfs:subClassOf :Conference_Participant .
+
+:Industrial_Session a owl:Class ;
+    rdfs:subClassOf :Conference_Session .
+
+:Invited_Speaker a owl:Class ;
+    rdfs:subClassOf :Presenter .
+
+:OC_Chair a owl:Class ;
+    rdfs:subClassOf :OC_Member .
+
+:Paper_Author a owl:Class ;
+    rdfs:subClassOf :Person .
+
+:Proceedings_Publisher a owl:Class ;
+    rdfs:subClassOf :Organisation .
+
+:Research_Institute a owl:Class ;
+    rdfs:subClassOf :Academic_Institution .
+
+:SC_Member a owl:Class ;
+    rdfs:subClassOf :PC_Member .
+
+:Session_Chair a owl:Class ;
+    rdfs:subClassOf :Conference_Participant,
+        :PC_Member .
+
+:Student a owl:Class ;
+    rdfs:subClassOf :Person .
+
+:Tutorial_Abstract a owl:Class ;
+    rdfs:subClassOf :Abstract .
+
+:University a owl:Class ;
+    rdfs:subClassOf :Academic_Institution .
+
+:inverse_of_partOf_7 a owl:ObjectProperty ;
+    rdfs:range :Event ;
+    rdfs:subPropertyOf :hasPart .
+
+:publisherOf a owl:ObjectProperty ;
+    rdfs:domain :Organisation ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :Multi-author_Volume :Programme_Brochure :Web_Site :Flyer ) ] .
+
+:reviewWrittenBy a owl:ObjectProperty ;
+    rdfs:domain :Review ;
+    rdfs:range :Possible_Reviewer ;
+    rdfs:subPropertyOf :writtenBy .
+
+:Assigned_Paper a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality "3"^^xsd:int ;
+            owl:onProperty :hasReviewer ],
+        :Submitted_Paper .
+
+:Early-Registered_Participant a owl:Class ;
+    rdfs:subClassOf :Conference_Participant ;
+    owl:disjointWith :Late-Registered_Participant .
+
+:Late-Registered_Participant a owl:Class ;
+    rdfs:subClassOf :Conference_Participant ;
+    owl:disjointWith :Early-Registered_Participant .
+
+:OC_Member a owl:Class ;
+    rdfs:subClassOf :Conference_Participant .
+
+:Organising_Agency a owl:Class ;
+    rdfs:subClassOf :Organisation ;
+    owl:disjointWith :Academic_Institution .
+
+:Presenter a owl:Class ;
+    rdfs:subClassOf :Conference_Participant .
+
+:Rejected_Paper a owl:Class ;
+    rdfs:subClassOf :Evaluated_Paper ;
+    owl:disjointWith :Accepted_Paper .
+
+:Tutorial_Chair a owl:Class ;
+    rdfs:subClassOf :Conference_Participant,
+        :PC_Member ;
+    owl:disjointWith :PC_Chair .
+
+:Workshop_Chair a owl:Class ;
+    rdfs:subClassOf :Conference_Participant,
+        :PC_Member ;
+    owl:disjointWith :PC_Chair .
+
+:Workshop_Session a owl:Class ;
+    rdfs:subClassOf :Session ;
+    owl:disjointWith :Conference_Session .
+
+:authorOf a owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :Document ;
+    owl:inverseOf :writtenBy .
+
+:coversTopic a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Paper :Event ) ] ;
+    rdfs:range :Research_Topic ;
+    owl:inverseOf :topicCoveredBy .
+
+:eventOnList a owl:ObjectProperty ;
+    rdfs:domain :Event ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :Programme_Brochure :Web_Site ) ] ;
+    owl:inverseOf :listsEvent .
+
+:hasUpdatedVersion a owl:ObjectProperty ;
+    rdfs:domain :Document ;
+    rdfs:range :Document ;
+    owl:inverseOf :updatedVersionOf .
+
+:heldIn a owl:ObjectProperty ;
+    rdfs:domain :Event ;
+    rdfs:range :Location ;
+    owl:inverseOf :locationOf .
+
+:listsEvent a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Programme_Brochure :Web_Site ) ] ;
+    rdfs:range :Event ;
+    owl:inverseOf :eventOnList .
+
+:locationOf a owl:ObjectProperty ;
+    rdfs:domain :Location ;
+    rdfs:range :Event ;
+    owl:inverseOf :heldIn .
+
+:paperInVolume a owl:ObjectProperty ;
+    owl:inverseOf :volumeContainsPaper .
+
+:paperPresentedAs a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Abstract :Paper ) ] ;
+    rdfs:range :Individual_Presentation ;
+    owl:inverseOf :presentationOfPaper .
+
+:referencedIn a owl:ObjectProperty ;
+    owl:inverseOf :references .
+
+:references a owl:ObjectProperty ;
+    owl:inverseOf :referencedIn .
+
+:reviewOfPaper a owl:ObjectProperty ;
+    rdfs:domain :Review ;
+    rdfs:range :Paper ;
+    owl:inverseOf :hasReview .
+
+:reviewerOfPaper a owl:ObjectProperty ;
+    rdfs:domain :Possible_Reviewer ;
+    rdfs:range :Paper ;
+    owl:inverseOf :hasReviewer .
+
+:scientificallyOrganisedBy a owl:ObjectProperty ;
+    rdfs:range :Academic_Institution ;
+    rdfs:subPropertyOf :organisedBy ;
+    owl:inverseOf :scientificallyOrganises .
+
+:scientificallyOrganises a owl:ObjectProperty ;
+    rdfs:domain :Academic_Institution ;
+    rdfs:subPropertyOf :organises ;
+    owl:inverseOf :scientificallyOrganisedBy .
+
+:technicallyOrganisedBy a owl:ObjectProperty ;
+    rdfs:subPropertyOf :organisedBy ;
+    owl:inverseOf :technicallyOrganises .
+
+:technicallyOrganises a owl:ObjectProperty ;
+    rdfs:domain :Organisation ;
+    rdfs:subPropertyOf :organises ;
+    owl:inverseOf :technicallyOrganisedBy .
+
+:topicCoveredBy a owl:ObjectProperty ;
+    rdfs:domain :Research_Topic ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :Paper :Event ) ] ;
+    owl:inverseOf :coversTopic .
+
+:Conference_Paper a owl:Class ;
+    rdfs:subClassOf :Paper ;
+    owl:disjointWith :Workshop_Paper .
+
+:Conference_Session a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :partOfEvent ;
+            owl:someValuesFrom :Conference ],
+        :Session ;
+    owl:disjointWith :Workshop_Session .
+
+:Demo_Session a owl:Class ;
+    rdfs:subClassOf :Session ;
+    owl:disjointWith :Poster_Session,
+        :Regular_Session .
+
+:Invited_Talk_Abstract a owl:Class ;
+    rdfs:subClassOf :Abstract .
+
+:Negative_Review a owl:Class ;
+    rdfs:subClassOf :Review ;
+    owl:disjointWith :Neutral_Review,
+        :Positive_Review .
+
+:Neutral_Review a owl:Class ;
+    rdfs:subClassOf :Review ;
+    owl:disjointWith :Negative_Review,
+        :Positive_Review .
+
+:PC_Chair a owl:Class ;
+    rdfs:subClassOf :Conference_Participant,
+        :PC_Member ;
+    owl:disjointWith :Tutorial_Chair,
+        :Workshop_Chair .
+
+:Poster_Session a owl:Class ;
+    rdfs:subClassOf :Session ;
+    owl:disjointWith :Demo_Session,
+        :Regular_Session .
+
+:Regular_Session a owl:Class ;
+    rdfs:subClassOf :Session ;
+    owl:disjointWith :Demo_Session,
+        :Poster_Session .
+
+:Research_Topic a owl:Class .
+
+:Submitted_Paper a owl:Class ;
+    rdfs:subClassOf :Paper ;
+    owl:disjointWith :Camera_Ready_Paper .
+
+:Workshop_Paper a owl:Class ;
+    rdfs:subClassOf :Paper ;
+    owl:disjointWith :Conference_Paper,
+        :Industrial_Paper .
+
+:hasEvent a owl:ObjectProperty ;
+    rdfs:domain :Event ;
+    rdfs:range :Event ;
+    rdfs:subPropertyOf :hasPart ;
+    owl:inverseOf :partOfEvent .
+
+:hasReviewer a owl:ObjectProperty ;
+    rdfs:domain :Paper ;
+    rdfs:range :Possible_Reviewer ;
+    owl:inverseOf :reviewerOfPaper .
+
+:partOf a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    owl:inverseOf :hasPart .
+
+:updatedVersionOf a owl:ObjectProperty ;
+    rdfs:domain :Document ;
+    rdfs:range :Document ;
+    owl:inverseOf :hasUpdatedVersion .
+
+:Demo_Paper a owl:Class ;
+    rdfs:subClassOf :Paper ;
+    owl:disjointWith :Industrial_Paper,
+        :Poster_Paper,
+        :Regular_Paper .
+
+:Evaluated_Paper a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality "3"^^xsd:int ;
+            owl:onProperty :hasReview ],
+        :Assigned_Paper ;
+    owl:disjointWith :Camera_Ready_Paper .
+
+:Location a owl:Class ;
+    owl:disjointWith :Person .
+
+:Positive_Review a owl:Class ;
+    rdfs:subClassOf :Review ;
+    owl:disjointWith :Negative_Review,
+        :Neutral_Review .
+
+:Poster_Paper a owl:Class ;
+    rdfs:subClassOf :Paper ;
+    owl:disjointWith :Demo_Paper,
+        :Industrial_Paper,
+        :Regular_Paper .
+
+:Regular_Paper a owl:Class ;
+    rdfs:subClassOf :Paper ;
+    owl:disjointWith :Demo_Paper,
+        :Industrial_Paper,
+        :Poster_Paper .
+
+:hasPart a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    owl:inverseOf :partOf .
+
+:hasReview a owl:ObjectProperty ;
+    rdfs:domain :Paper ;
+    rdfs:range :Review ;
+    owl:inverseOf :reviewOfPaper .
+
+:organisedBy a owl:ObjectProperty ;
+    rdfs:domain :Event ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :Organisation :Person ) ] ;
+    owl:inverseOf :organises .
+
+:organises a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Organisation :Person ) ] ;
+    rdfs:range :Event ;
+    owl:inverseOf :organisedBy .
+
+:presentationOfPaper a owl:ObjectProperty ;
+    rdfs:domain :Individual_Presentation ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( :Abstract :Paper ) ] ;
+    owl:inverseOf :paperPresentedAs .
+
+:writtenBy a owl:ObjectProperty ;
+    rdfs:domain :Document ;
+    rdfs:range :Person ;
+    owl:inverseOf :authorOf .
+
+:Abstract a owl:Class ;
+    rdfs:subClassOf :Document .
+
+:Accepted_Paper a owl:Class ;
+    rdfs:comment """Accepted paper to become part of proceedings. 
+Note that camera-ready paper is not considered as 'accepted paper', as it was accepted in a different form!"""^^xsd:string ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :hasReview ;
+            owl:someValuesFrom :Positive_Review ],
+        :Evaluated_Paper ;
+    owl:disjointWith :Camera_Ready_Paper,
+        :Rejected_Paper .
+
+:Camera_Ready_Paper a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :updatedVersionOf ;
+            owl:someValuesFrom :Accepted_Paper ],
+        [ a owl:Restriction ;
+            owl:onProperty :writtenBy ;
+            owl:someValuesFrom :Conference_Participant ],
+        :Paper ;
+    owl:disjointWith :Accepted_Paper,
+        :Evaluated_Paper,
+        :Submitted_Paper .
+
+:Industrial_Paper a owl:Class ;
+    rdfs:subClassOf :Paper ;
+    owl:disjointWith :Demo_Paper,
+        :Poster_Paper,
+        :Regular_Paper,
+        :Workshop_Paper .
+
+:Possible_Reviewer a owl:Class ;
+    rdfs:subClassOf :Person .
+
+:partOfEvent a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:domain :Event ;
+    rdfs:range :Event ;
+    rdfs:subPropertyOf :partOf ;
+    owl:inverseOf :hasEvent .
+
+:volumeContainsPaper a owl:ObjectProperty ;
+    owl:inverseOf :paperInVolume .
+
+:Academic_Institution a owl:Class ;
+    rdfs:subClassOf :Organisation ;
+    owl:disjointWith :Organising_Agency .
+
+:PC_Member a owl:Class ;
+    rdfs:subClassOf :Possible_Reviewer .
+
+:Scientific_Event a owl:Class ;
+    rdfs:subClassOf :Event .
+
+:Contributed_Talk a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:int ;
+            owl:onProperty :presentationOfPaper ],
+        [ a owl:Restriction ;
+            owl:onProperty :presentationOfPaper ;
+            owl:someValuesFrom :Camera_Ready_Paper ],
+        :Individual_Presentation ;
+    owl:disjointWith :Conference,
+        :Invited_Talk,
+        :Session,
+        :Social_Event,
+        :Track,
+        :Tutorial .
+
+:Proceedings a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:unionOf ( :Accepted_Paper :Invited_Talk_Abstract ) ] ;
+            owl:onProperty :volumeContainsPaper ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:int ;
+            owl:onProperty :volumeContainsPaper ],
+        :Multi-author_Volume ;
+    owl:disjointWith :Flyer,
+        :Paper,
+        :Programme_Brochure,
+        :Review,
+        :Web_Site .
+
+:Flyer a owl:Class ;
+    rdfs:subClassOf :Document ;
+    owl:disjointWith :Multi-author_Volume,
+        :Paper,
+        :Proceedings,
+        :Programme_Brochure,
+        :Review,
+        :Web_Site .
+
+:Individual_Presentation a owl:Class ;
+    rdfs:subClassOf :Scientific_Event ;
+    owl:disjointWith :Workshop .
+
+:Invited_Talk a owl:Class ;
+    rdfs:subClassOf :Individual_Presentation ;
+    owl:disjointWith :Conference,
+        :Contributed_Talk,
+        :Session,
+        :Social_Event,
+        :Track,
+        :Tutorial,
+        :Workshop .
+
+:Multi-author_Volume a owl:Class ;
+    rdfs:subClassOf :Document ;
+    owl:disjointWith :Flyer,
+        :Paper,
+        :Programme_Brochure,
+        :Review,
+        :Web_Site .
+
+:Tutorial a owl:Class ;
+    rdfs:subClassOf :Individual_Presentation ;
+    owl:disjointWith :Conference,
+        :Contributed_Talk,
+        :Invited_Talk,
+        :Session,
+        :Social_Event,
+        :Track,
+        :Workshop .
+
+:Organisation a owl:Class ;
+    owl:disjointWith :Person .
+
+:Social_Event a owl:Class ;
+    rdfs:subClassOf :Event ;
+    owl:disjointWith :Conference,
+        :Contributed_Talk,
+        :Invited_Talk,
+        :Track,
+        :Tutorial,
+        :Workshop .
+
+:Track a owl:Class ;
+    rdfs:subClassOf :Scientific_Event ;
+    owl:disjointWith :Conference,
+        :Contributed_Talk,
+        :Invited_Talk,
+        :Session,
+        :Social_Event,
+        :Tutorial,
+        :Workshop .
+
+:Programme_Brochure a owl:Class ;
+    rdfs:subClassOf :Document ;
+    owl:disjointWith :Flyer,
+        :Multi-author_Volume,
+        :Paper,
+        :Proceedings,
+        :Review,
+        :Web_Site .
+
+:Web_Site a owl:Class ;
+    rdfs:subClassOf :Document ;
+    owl:disjointWith :Flyer,
+        :Multi-author_Volume,
+        :Paper,
+        :Proceedings,
+        :Programme_Brochure,
+        :Review .
+
+:Workshop a owl:Class ;
+    rdfs:subClassOf :Scientific_Event ;
+    owl:disjointWith :Conference,
+        :Individual_Presentation,
+        :Invited_Talk,
+        :Session,
+        :Social_Event,
+        :Track,
+        :Tutorial .
+
+:Conference a owl:Class ;
+    rdfs:comment "One edition of a conference"^^xsd:string ;
+    rdfs:subClassOf :Scientific_Event ;
+    owl:disjointWith :Contributed_Talk,
+        :Invited_Talk,
+        :Session,
+        :Social_Event,
+        :Track,
+        :Tutorial,
+        :Workshop .
+
+:Conference_Participant a owl:Class ;
+    rdfs:subClassOf :Person .
+
+:Session a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :hasEvent ;
+            owl:someValuesFrom :Individual_Presentation ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:unionOf ( :Conference :Track :Workshop ) ] ;
+            owl:onProperty :partOfEvent ],
+        [ a owl:Restriction ;
+            owl:onProperty :partOfEvent ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:unionOf ( :Conference :Workshop ) ] ],
+        :Scientific_Event ;
+    owl:disjointWith :Conference,
+        :Contributed_Talk,
+        :Invited_Talk,
+        :Track,
+        :Tutorial,
+        :Workshop .
+
+:Review a owl:Class ;
+    rdfs:subClassOf :Document ;
+    owl:disjointWith :Flyer,
+        :Multi-author_Volume,
+        :Paper,
+        :Proceedings,
+        :Programme_Brochure,
+        :Web_Site .
+
+:Person a owl:Class ;
+    owl:disjointWith :Document,
+        :Event,
+        :Location,
+        :Organisation .
+
+:Document a owl:Class ;
+    owl:disjointWith :Person .
+
+:Event a owl:Class ;
+    owl:disjointWith :Person .
+
+:Paper a owl:Class ;
+    rdfs:subClassOf :Document ;
+    owl:disjointWith :Flyer,
+        :Multi-author_Volume,
+        :Proceedings,
+        :Programme_Brochure,
+        :Review,
+        :Web_Site .
+
