@@ -1,0 +1,566 @@
+{
+  "created_at": "2026-11-30T18:46:31.979164-08:00",
+  "payload": {
+    "schema_version": 2,
+    "tool_version": "2.0.0",
+    "pipeline_version": "v2",
+    "direction": "source_to_lower",
+    "source": {
+      "path": "/Users/illyhoang/Projects/ontology-alignment/data/examples/org.ttl",
+      "namespace": "http://www.w3.org/ns/org#",
+      "sha256": "3e01f89a17475a88f8b1606ca0fae04800d34dbbf93adc6db12dc30929848729",
+      "triples": 748,
+      "class_count": 9,
+      "excluded_external_classes": 0,
+      "imports_not_loaded": []
+    },
+    "lower": {
+      "path": "/Users/illyhoang/Projects/ontology-alignment/data/examples/sosa.ttl",
+      "namespace": "http://www.w3.org/ns/sosa/",
+      "sha256": "c70b0d1c843c0047e4c98e0a89392e46a05752ff6365bda7f7f55303905a0392",
+      "triples": 345,
+      "class_count": 13,
+      "excluded_external_classes": 3,
+      "imports_not_loaded": []
+    },
+    "settings": {
+      "model": "Snowflake/snowflake-arctic-embed-l-v2.0",
+      "revision": "ac6544c8a46e00af67e330e85a9028c66b8cfd9a",
+      "top_k": 5,
+      "minimum": 0.8,
+      "device": "cpu",
+      "encoding": "symmetric_document",
+      "scoring": "definition_first",
+      "packages": {
+        "rdflib": "7.5.0",
+        "sentence-transformers": "5.7.0",
+        "openpyxl": "3.1.5",
+        "numpy": "2.5.5",
+        "torch": "2.15.0"
+      }
+    },
+    "sources": [
+      {
+        "iri": "http://www.w3.org/ns/org#ChangeEvent",
+        "namespace": "http://www.w3.org/ns/org#",
+        "label": "Change Event",
+        "aliases": [],
+        "definitions": [
+          "Represents an event which resulted in a major change to an organization such as a merger or complete restructuring. It is intended for situations where the resulting organization is sufficient distinct from the original organizations that it has a distinct identity and distinct URI. Extension vocabularies should define sub-classes of this to denote particular categories of event. The instant or interval at which the event occurred should be given by `prov:startAtTime` and `prov:endedAtTime`, a description should be given by `dct:description`."
+        ],
+        "parents": [
+          "http://www.w3.org/ns/prov#Activity"
+        ],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [
+          "http://www.w3.org/ns/org#Membership",
+          "http://www.w3.org/ns/org#Organization",
+          "http://www.w3.org/ns/org#Role",
+          "http://www.w3.org/ns/org#Site"
+        ],
+        "deprecated": false,
+        "annotations": [
+          "comment [en]: Represents an event which resulted in a major change to an organization such as a merger or complete restructuring. It is intended for situations where the resulting organization is sufficient distinct from the original organizations that it has a distinct identity and distinct URI. Extension vocabularies should define sub-classes of this to denote particular categories of event. The instant or interval at which the event occurred should be given by `prov:startAtTime` and `prov:endedAtTime`, a description should be given by `dct:description`. ",
+          "comment [es]: Evento que da como resultado un cambio sustancial en la organización, por ejemplo, una fusión o una reestructuración total. Está pensado para situaciones en las que la organización resultante es lo suficientemente distinta de las organizaciones originales, tiene una identidad distinta y una URI también distinta. Se deberían definir subtipos de eventos mediante vocabularios específicos (Extension vocabularies) para referirse a categorías de eventos específicos. El momento o periodo en el que el evento ocurre se debería expresar mediante las propiedades `prov:startAtTime` y `prov:endedAtTime`, y una descripción del mismo se debería incluir mediante el uso de la propiedad `dct:description`.",
+          "comment [fr]: Représente un Évènement impliquant un changement majeur dans l'Organisation, comme une fusion ou une restructuration. Prévu pour des situations ou l'organisation finale est suffisamment différente des Organisations originales pour qu'elle ait une identité et une URI distinctes. Des vocabulaires d'extension devraient définir des sous-classes de celle-ci pour annoter les différentes catégories d'Évènemenents. Le moment ou l'intervalle de l'Évènement devrait être indiqué avec `prov:startAtTime` et `prov:endedAtTime`, et une description avec la classe `dct:description`. ",
+          "comment [it]: Rappresenta un evento risultato essere un importante cambiamento per un'organizzazione come ad esempio una fusione o una riorganizzazione. È pensato per quelle situazioni in cui l'organizzazione risultante si distingue da quella originale sufficientemente da essere rappresentata con una URI differente. Le estensioni del vocabolario dovrebbero definire le sotto-classi per esprimere particolari categorie di eventi. L'istante o l'intervallo in cui l'evento accade dovrebbe essere espresso tramite `prov:startAtTime` e`prov:endedAtTime`. Una descrizione dovrebbe essere fornita attraverso `dct:description`.",
+          "comment [ja]: 合併や完全な再編などの組織に大きな変化をもたらした出来事を表わします。これは、結果として作成される組織と元の組織とが、別のアイデンティティーと別のURIを持つに足るほど異なる状況を対象としています。",
+          "label [en]: Change Event",
+          "label [es]: evento de cambio",
+          "label [fr]: Évènement",
+          "label [it]: Evento di cambiamento"
+        ]
+      },
+      {
+        "iri": "http://www.w3.org/ns/org#FormalOrganization",
+        "namespace": "http://www.w3.org/ns/org#",
+        "label": "Formal Organization",
+        "aliases": [],
+        "definitions": [
+          "An Organization which is recognized in the world at large, in particular in legal jurisdictions, with associated rights and responsibilities. Examples include a Corporation, Charity, Government or Church. Note that this is a super class of `gr:BusinessEntity` and it is recommended to use the GoodRelations vocabulary to denote Business classifications such as DUNS or NAICS."
+        ],
+        "parents": [
+          "http://www.w3.org/ns/org#Organization",
+          "http://xmlns.com/foaf/0.1/Organization"
+        ],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": [
+          "comment [en]: An Organization which is recognized in the world at large, in particular in legal jurisdictions, with associated rights and responsibilities. Examples include a Corporation, Charity, Government or Church. Note that this is a super class of `gr:BusinessEntity` and it is recommended to use the GoodRelations vocabulary to denote Business classifications such as DUNS or NAICS.",
+          "comment [es]: Organización reconocida a nivel mundial, en particular en jurisdicciones legales, con derechos y responsabilidades asociadas. Algunos ejemplos son: organización corporativa, organización benéfica, organización gubernamental, organización religiosa. Se debe tener en cuenta que ésta es una superclase de `gr:BusinessEntity` y que se recomienda el uso del vocabulario GoodRelations para referirse a clasificaciones de negocios tales como DUNS o NAICS.",
+          "comment [fr]: Une Organisation reconnue, en particulier par les juridictions locales, ayant des droits et des responsabilités. Exemples : entreprises, association à but non-lucratif, collectivité, église. Notez que c'est une super-classe de `gr:BusinessEntity` et qu'il est recommandé d'utiliser le vocabulaire GoodRelations pour indiquer les classifications économiques comme le code NACE.",
+          "comment [it]: Un'organizzazione che è riconosciuta a livello mondiale o, in generale, all'interno di una qualche giurisdizione, e che quindi possiede diritti e responsabilità. Ad esempio aziende, enti governativi, associazioni di volontariato. Si noti che questa è una superclasse di `gr:BusinessEntity` e che quindi è raccomandabile usare il vocabolario GoodRelations per esprimere classificazioni di tipo industriale e commerciale come DUNS e NAICS.",
+          "comment [ja]: 関連する権利と責任を有する（特に法的管轄区域において）世界中に広く認識されている組織。例には、企業、慈善団体、政府や教会が含まれます。",
+          "label [en]: Formal Organization",
+          "label [es]: organización formal",
+          "label [fr]: Organisation Formelle",
+          "label [it]: Organizzazione formale"
+        ]
+      },
+      {
+        "iri": "http://www.w3.org/ns/org#Membership",
+        "namespace": "http://www.w3.org/ns/org#",
+        "label": "Membership",
+        "aliases": [],
+        "definitions": [
+          "Indicates the nature of an Agent's membership of an organization. Represents an n-ary relation between an Agent, an Organization and a Role. It is possible to directly indicate membership, independent of the specific Role, through use of the `org:memberOf` property."
+        ],
+        "parents": [],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [
+          "http://www.w3.org/ns/org#ChangeEvent",
+          "http://www.w3.org/ns/org#Organization",
+          "http://www.w3.org/ns/org#Role",
+          "http://www.w3.org/ns/org#Site"
+        ],
+        "deprecated": false,
+        "annotations": [
+          "comment [en]: Indicates the nature of an Agent's membership of an organization. Represents an n-ary relation between an Agent, an Organization and a Role. It is possible to directly indicate membership, independent of the specific Role, through use of the `org:memberOf` property.",
+          "comment [es]: Pertenencia o afiliación de un agente a una organización. Es una relación n-aria entre un agente, una organización y una actividad. Es posible indicar pertenencia mediante el uso de la propiedad `org:memberOf`, independientemente de la actividad específica que se desempeñe.",
+          "comment [fr]: Indique la nature de l'engagement d'un Agent dans une Organisation. Représente une relation n-aire entre un Agent, une Organisation et un Role. Il est possible d'indiquer directement l'appartenance à une organisation, independemment d'un rôle spécifique, à travers l'usage de la propriété `org:memberOf`.",
+          "comment [it]: Indica la natura della relazione di appartenenza di un Agent in un'organizzazione. Rappresenta una relazione n-aria tra un'Agent, un Organization e un Role. È possibile indicare direttamente la membership, indipendentemente dallo specifico Role, attraverso l'uso della proprietà `org:memberOf`",
+          "comment [ja]: 組織のエージェントの構成員の本質を示します。",
+          "label [en]: Membership",
+          "label [es]: membresía",
+          "label [fr]: Engagement",
+          "label [it]: Appartenenza"
+        ]
+      },
+      {
+        "iri": "http://www.w3.org/ns/org#Organization",
+        "namespace": "http://www.w3.org/ns/org#",
+        "label": "Organization",
+        "aliases": [],
+        "definitions": [
+          "Represents a collection of people organized together into a community or other social, commercial or political structure. The group has some common purpose or reason for existence which goes beyond the set of people belonging to it and can act as an Agent. Organizations are often decomposable into hierarchical structures.  It is recommended that SKOS lexical labels should be used to label the Organization. In particular `skos:prefLabel` for the primary (possibly legally recognized name), `skos:altLabel` for alternative names (trading names, colloquial names) and `skos:notation` to denote a code from a code list. Alternative names: _Collective_ _Body_ _Org_ _Group_"
+        ],
+        "parents": [
+          "http://xmlns.com/foaf/0.1/Agent"
+        ],
+        "restrictions": [],
+        "equivalents": [
+          "http://xmlns.com/foaf/0.1/Organization"
+        ],
+        "disjoints": [
+          "http://www.w3.org/ns/org#ChangeEvent",
+          "http://www.w3.org/ns/org#Membership",
+          "http://www.w3.org/ns/org#Role",
+          "http://www.w3.org/ns/org#Site"
+        ],
+        "deprecated": false,
+        "annotations": [
+          "comment [en]: Represents a collection of people organized together into a community or other social, commercial or political structure. The group has some common purpose or reason for existence which goes beyond the set of people belonging to it and can act as an Agent. Organizations are often decomposable into hierarchical structures.  It is recommended that SKOS lexical labels should be used to label the Organization. In particular `skos:prefLabel` for the primary (possibly legally recognized name), `skos:altLabel` for alternative names (trading names, colloquial names) and `skos:notation` to denote a code from a code list. Alternative names: _Collective_ _Body_ _Org_ _Group_",
+          "comment [es]: Grupo de personas que se organiza en una comunidad u otro tipo de estructura social, comercial o política. Dicho grupo tiene un objetivo o motivo común para su existencia que va más allá del conjunto de personas que lo forman y que puede actuar como “agente”. A menudo las organizaciones se pueden agrupar en estructuras jerárquicas. Se recomienda el uso de etiquetas de SKOS para denominar a cada “organización”. En concreto, `skos:prefLabel` para la denominación principal o recomendada (aquella reconocida legalmente, siempre que sea posible), `skos:altLabel` para denominaciones alternativas (nombre comercial, sigla, denominación por la que se conoce a la organización coloquialmente) y `skos:notation` para referirse al código que identifique a la organización en una lista de códigos. Denominaciones alternativas: _colectivo_ _corporación_ _grupo_",
+          "comment [fr]: Représente un groupe de personnes organisées en communauté où tout autre forme de structure sociale, commerciale ou politique. Le groupe a un but commun ou une raison d'être qui va au-delà de la somme des personnes qui en font partie et peut agir en tant que \"Agent\". Les organisations sont souvent décomposables en structures hiérarchisées. Il est recommandé que des labels lexicaux SKOS soient utilisés pour nommer l'Organisation. En particulier `skos:prefLabel` pour le nom principal (en général le nom légal), `skos:altLabel` pour les noms alternatifs (marques, sigles, appellations familières) et `skos:notation` pour indiquer un code provenant d'une liste de code.",
+          "comment [it]: Rappresenta una collezione di persone organizzate all'interno di una communità o di una qualche struttura sociale, commerciale o politica. Il gruppo condivide un obiettivo o una ragione d'essere che va oltre gli stessi membri appartenenti al gruppo e  può agire come un Agent. Le organizzazioni si possono spesso suddividere in strutture gerarchiche. Si raccomanda di usare le label per l'Organization mediante le proprietà di SKOS. In particolare, `skos:prefLabel` per il nome principale (possibilmente un nome legalmente riconosciuto)”, `skos:altLabel` come nome alternativo (denominazione commerciale, denominazione colloquiale) e `skos:notation` per indicare un codice di una lista di codici.",
+          "comment [ja]: コミュニティー、その他の社会、商業、政治的な構造に共に編入された人々の集合を表わします。グループには、そこに属する人々を超えた、存在に対するある共通の目的や理由があり、エージェント（代理）を務めることができます。組織は、多くの場合、階層構造に分割できます。",
+          "label [en]: Organization",
+          "label [es]: organización",
+          "label [fr]: Organisation",
+          "label [it]: Organizzazione"
+        ]
+      },
+      {
+        "iri": "http://www.w3.org/ns/org#OrganizationalCollaboration",
+        "namespace": "http://www.w3.org/ns/org#",
+        "label": "Endeavour",
+        "aliases": [],
+        "definitions": [
+          "A collaboration between two or more Organizations such as a project. It meets the criteria for being an Organization in that it has an identity and defining purpose independent of its particular members but is neither a formally recognized legal entity nor a sub-unit within some larger organization. Might typically have a shorter lifetime than the Organizations within it, but not necessarily. All members are `org:Organization`s rather than individuals and those Organizations can play particular roles within the venture. Alternative names: _Project_ _Venture_  _Endeavour_ _Consortium_ _Endeavour_"
+        ],
+        "parents": [
+          "http://www.w3.org/ns/org#Organization"
+        ],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": [
+          "comment [en]: A collaboration between two or more Organizations such as a project. It meets the criteria for being an Organization in that it has an identity and defining purpose independent of its particular members but is neither a formally recognized legal entity nor a sub-unit within some larger organization. Might typically have a shorter lifetime than the Organizations within it, but not necessarily. All members are `org:Organization`s rather than individuals and those Organizations can play particular roles within the venture. Alternative names: _Project_ _Venture_  _Endeavour_ _Consortium_ _Endeavour_",
+          "comment [es]: Colaboración determinada entre dos o más organizaciones, como en el caso de un proyecto común. Cumple con los criterios de ser una organización en sí misma, en la medida en que tiene una identidad y un propósito definido independiente de sus miembros en particular, pero no es una entidad legal formalmente reconocida ni una sub-unidad dentro de una organización más grande. La duración suele ser más corta que la de las organizaciones que lo componen, pero no necesariamente. Todos sus miembros son de tipo `org:Organization` en vez de individuos, y desempeñan una actividad concreta en el marco del proyecto de cooperación.",
+          "comment [fr]: Une collaboration entre deux ou plusieurs Organisations, telle qu'un projet commun. Un partenariat peut être considéré comme Organisation dans le sens ou il possède une identité et un But propre indépendant de ceux de ses membres, mais ce n'est ni une entité légale ni une sous-unité d'une Organisation plus grande. Typiquement, elle peut avoir une durée de vie plus courte que les Organisations qui la composent, mais pas nécessairement. Tous les membres sont des `org:Organization`s plutôt que des individus et ces Organisations peuvent jouer des Rôles particuliers au sein du Partenariat. ",
+          "comment [it]: È una collaborazione tra due o più Organization come ad esempio un progetto. Consente di rappresentare alcune identità dell'Organization che sono fuori dallo scopo principale e non sono formalmente riconosciute. Potrebbe anche avere un ciclo di vita limitato.",
+          "comment [ja]: プロジェクトなどの2つ以上の組織間のコラボレーション。それは、アイデンティティを有し、その特定のメンバーとは無関係に目的を定めているという点で、組織としての基準を満たしますが、正式に認識された法的実体でも、あるより大きな組織内のサブユニットでもありません。一般的には、その内部の組織よりも存続期間が短いかもしれませんが、必ずしもそうとは限りません。",
+          "label [en]: Endeavour",
+          "label [es]: proyecto de cooperación empresarial",
+          "label [fr]: Partenariat",
+          "label [it]: Collaborazione"
+        ]
+      },
+      {
+        "iri": "http://www.w3.org/ns/org#OrganizationalUnit",
+        "namespace": "http://www.w3.org/ns/org#",
+        "label": "OrganizationalUnit",
+        "aliases": [],
+        "definitions": [
+          "An Organization such as a University Support Unit which is part of some larger FormalOrganization and only has full recognition within the context of that FormalOrganization, it is not a Legal Entity in its own right. Units can be large and complex containing other Units and even FormalOrganizations. Alternative names: _OU_ _Unit_ _Department_"
+        ],
+        "parents": [
+          "http://www.w3.org/ns/org#Organization"
+        ],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": [
+          "comment [en]: An Organization such as a University Support Unit which is part of some larger FormalOrganization and only has full recognition within the context of that FormalOrganization, it is not a Legal Entity in its own right. Units can be large and complex containing other Units and even FormalOrganizations. Alternative names: _OU_ _Unit_ _Department_",
+          "comment [es]: Organización que forma parte de una organización formal más amplia, como el servicio de informática o centro de cálculo de una universidad, y que sólo tiene reconocimiento pleno en el contexto de dicha organización formal, pero que no es una entidad legal propiamente dicha. Estas unidades pueden ser amplias y complejas, e incluir a otras unidades o incluso a otras organizaciones formales. Denominaciones alternativas: departamento.",
+          "comment [fr]: Une organisation telle que le support informatique d'une université, qui fait partie d'une Organisation Formelle plus importante et qui ne peut être reconnue qu'en tant que membre de cette organisation supérieure, ce n'est pas une entité légale en elle-même. Les unités opérationnelles peuvent être étendues, complexes et inclure elles-mêmes d'autres branches ou Unités Opérationnelles, voire des Organisations Formelles.",
+          "comment [it]: Un'organizzazione come ad esempio l'unità dei sistemi informativi che è parte di una più grande FormalOrganization e che, pur essendo riconosciuta nel contesto della propria organizzazione di riferimento, non è legalmente riconosciuta come entità a sé stante. Le unità possono essere ampie e complesse e contenere al loro interno sia altre unità che addirittura FormalOrganization.",
+          "comment [ja]: あるより大きな組織の一部であり、その組織の中においてのみ完全に認識される部局や支援部署などの組織です。特に、その単位はそれ自体では法的実体と見なされません。",
+          "label [en]: OrganizationalUnit",
+          "label [es]: unidad organizativa",
+          "label [fr]: Unité opérationnelle",
+          "label [it]: Unità Organizzativa"
+        ]
+      },
+      {
+        "iri": "http://www.w3.org/ns/org#Post",
+        "namespace": "http://www.w3.org/ns/org#",
+        "label": "Post",
+        "aliases": [],
+        "definitions": [
+          "A Post represents some position within an organization that exists independently of the person or persons filling it. Posts may be used to represent situations where a person is a member of an organization ex officio (for example the Secretary of State for Scotland is part of UK Cabinet by virtue of being Secretary of State for Scotland, not as an individual person). A post can be held by multiple people and hence can be treated as a organization in its own right."
+        ],
+        "parents": [],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": [
+          "comment [en]: A Post represents some position within an organization that exists independently of the person or persons filling it. Posts may be used to represent situations where a person is a member of an organization ex officio (for example the Secretary of State for Scotland is part of UK Cabinet by virtue of being Secretary of State for Scotland, not as an individual person). A post can be held by multiple people and hence can be treated as a organization in its own right.",
+          "comment [es]: Puesto o posición que representa algún tipo de empleo dentro de una organización, que existe independientemente de la persona o personas que lo desempeñan. Esta clase puede utilizarse para representar situaciones en las que una persona es miembro de una organización ex oficio (por ejemplo, el Secretario de Estado escocés es parte del Gabinete del gobierno británico por virtud de ser Secretario de Estado en Escocia, y no como individuo). Un puesto puede ser desempeñado por múltiples individuos y de aquí que sea tratado como una organización en sí misma.",
+          "comment [fr]: Un Poste représente une position au sein d'une Organisation qui existe indépendamment de la personne ou des personnes qui le remplissent. Les postes peuvent être utilisés pour représenter des situations où une personne est membre d'une Organisation d'office (par exemple, le Secrétaire d'Etat pour l'Ecosse fait partie du Cabinet du Royaume-Uni du fait d'être Secrétaire d'Etat pour l'Ecosse, non pas comme une personne physique). Un poste après peut être occupé par plusieurs personnes et peut donc être considéré comme une Organisation à part entière.",
+          "comment [it]: Un Impiego rappresenta una posizione all'interno dell'organizzazione che esiste indipendentemente dalla persona che la ricopre. Gli impieghi possono essere utilizzati per le situazioni in cui una persona è membro di un'organizzazione o di un ufficio (ad esempio un segretario di stato). Un Impiego può essere ricoperto da più persone.",
+          "comment [ja]: ポストは、それを埋める人（人々）とは無関係に存在する組織内のある位置を表わします。ポストは、人が職権上、組織のメンバーである状況を表わすために使用できます（例えば、スコットランド大臣は、個人としてではなく、スコットランド大臣であることにより、英国内閣の一部です）。ポストは、複数の人々によって保持されることが可能だあるため、それ自体を組織として扱うことができます。",
+          "label [en]: Post",
+          "label [es]: puesto",
+          "label [fr]: Poste",
+          "label [it]: Impiego"
+        ]
+      },
+      {
+        "iri": "http://www.w3.org/ns/org#Role",
+        "namespace": "http://www.w3.org/ns/org#",
+        "label": "Role",
+        "aliases": [],
+        "definitions": [
+          "Denotes a role that a Person or other Agent can take in an organization. Instances of this class describe the abstract role; to denote a specific instance of a person playing that role in a specific organization use an instance of `org:Membership`. It is common for roles to be arranged in some taxonomic structure and we use SKOS to represent that. The normal SKOS lexical properties should be used when labelling the Role. Additional descriptive properties for the Role, such as a Salary band, may be added by extension vocabularies."
+        ],
+        "parents": [
+          "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [
+          "http://www.w3.org/ns/org#ChangeEvent",
+          "http://www.w3.org/ns/org#Membership",
+          "http://www.w3.org/ns/org#Organization",
+          "http://www.w3.org/ns/org#Site"
+        ],
+        "deprecated": false,
+        "annotations": [
+          "comment [en]: Denotes a role that a Person or other Agent can take in an organization. Instances of this class describe the abstract role; to denote a specific instance of a person playing that role in a specific organization use an instance of `org:Membership`. It is common for roles to be arranged in some taxonomic structure and we use SKOS to represent that. The normal SKOS lexical properties should be used when labelling the Role. Additional descriptive properties for the Role, such as a Salary band, may be added by extension vocabularies.",
+          "comment [es]: Función que una persona o agente desempeña en el seno de una organización. Las instancias de esta clase describen la actividad en abstracto; si lo que se pretende es incluir una instancia que refleje la función o actividad que desempeña una persona en concreto en una organización específica, se indica el uso de instancias de la clase `org:Membership`. Es común que dichas actividades se representen en una estructura taxonómica mediante SKOS. Las propiedades léxicas de SKOS deberían utilizarse a la hora de denominar o etiquetar la actividad desempeñada. Para añadir propiedades descriptivas adicionales, como rango salarial, se tendrá que recurrir a vocabularios externos.",
+          "comment [fr]: Indique le rôle qu'une Personne ou un autre Agent peut avoir dans une Organisation. Les instances de cette classe décrivent le rôle dans l'absolu; pour indiquer une personne ayant ce rôle spécifique dans une Organisation, utilisez une instance de `org:Membership`. Il est courant que les rôles soient organisés dans une sorte de taxonomie, ce qui peut être représenté avec SKOS. Les propriétés de libellés standards de SKOS devraient être utilisées pour libeller le Rôle. D'autres propriétés additionnelles pour ce rôle, comme une fourchette de Salaire peuvent être ajoutées par une extension de ce vocabulaire.",
+          "comment [it]: Indica il ruolo che una Person o un altro Agent può assumere in un'organizzazione. Le istanze di questa classe descrivono un ruolo astratto; per esprimere il ruolo che una precisa persona ricopre in un'organizzazione si usi un'istanza di `org:Membership`. È comune organizzare i ruoli in una qualche struttura tassonomica e quindi si raccomanda SKOS per questo. Altre proprietà descrittive per il Role, come salario, possono essere aggiunte mediante l'uso di altri vocabolari.",
+          "comment [ja]: 人またはその他のエージェントが組織で担うことができる役割を表わします。この種のインスタンスは、抽象的な役割を記述します。特定の組織でその役割を担っている人の特定のインスタンスを示すためには、org:Membershipのインスタンスを使用します。",
+          "label [en]: Role",
+          "label [es]: actividad",
+          "label [fr]: Rôle",
+          "label [it]: Ruolo"
+        ]
+      },
+      {
+        "iri": "http://www.w3.org/ns/org#Site",
+        "namespace": "http://www.w3.org/ns/org#",
+        "label": "Site",
+        "aliases": [],
+        "definitions": [
+          "An office or other premise at which the organization is located. Many organizations are spread across multiple sites and many sites will host multiple locations. In most cases a Site will be a physical location. However, we don't exclude the possibility of non-physical sites such as a virtual office with an associated post box and phone reception service. Extensions may provide subclasses to denote particular types of site."
+        ],
+        "parents": [],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [
+          "http://www.w3.org/ns/org#ChangeEvent",
+          "http://www.w3.org/ns/org#Membership",
+          "http://www.w3.org/ns/org#Organization",
+          "http://www.w3.org/ns/org#Role"
+        ],
+        "deprecated": false,
+        "annotations": [
+          "comment [en]: An office or other premise at which the organization is located. Many organizations are spread across multiple sites and many sites will host multiple locations. In most cases a Site will be a physical location. However, we don't exclude the possibility of non-physical sites such as a virtual office with an associated post box and phone reception service. Extensions may provide subclasses to denote particular types of site.",
+          "comment [es]: Oficina, local o cualquier otro lugar en el que se encuentra una organización. Muchas organizaciones están distribuidas en varias sedes, que a su vez están repartidas en distintas ubicaciones. En muchos casos una sede será un sitio o local físico. Sin embargo, no se excluye la posibilidad de lugares no físicos como oficinas virtuales con los correspondientes apartados de correo y servicio de atención telefónica. Se pueden añadir más subtipos mediante extensiones para incluir tipos especiales de lugares.",
+          "comment [fr]: Un établissement ou tout autre lieu dans lequel une Organisation est localisé. Beaucoup d'organisations sont dispersées à travers plusieurs sites. Dans la plupart des cas un Site sera un lieu physique. Toutefois, nous n'excluons pas la possibilité de sites non-physiques comme un bureau virtuel avec une boîte postale et un service de secrétariat mutualisé. Des extensions pourraient fournir des sous-classes pour décrire des types de sites particuliers.",
+          "comment [it]: Un ufficio o altra sede dovei l'organizzazione è situata. Molte organizzazione sono distribuite su più sedi e molte sedi ospitano più ubicazioni. Nella maggior parte dei casi un Site è una locazione fisica. Non si esclude la possibilità di indicare sedi non fisiche come ad esempio gli uffici virtuali. Le estensioni dell'ontologia potrebbero usare delle sottoclassi per rappresentare i tipi particolari di sede.",
+          "comment [ja]: 組織が位置するオフィスやその他の敷地。多くの組織が複数のサイトに散在しており、多くのサイトが多数の場所を持つでしょう。",
+          "label [en]: Site",
+          "label [es]: sede",
+          "label [fr]: Site",
+          "label [it]: Sede"
+        ]
+      }
+    ],
+    "targets": [
+      {
+        "iri": "http://www.w3.org/ns/sosa/ActuatableProperty",
+        "namespace": "http://www.w3.org/ns/sosa/",
+        "label": "Actuatable Property",
+        "aliases": [],
+        "definitions": [
+          "An actuatable quality (property, characteristic) of a FeatureOfInterest."
+        ],
+        "parents": [],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": [
+          "comment [en]: An actuatable quality (property, characteristic) of a FeatureOfInterest.",
+          "definition [en]: An actuatable quality (property, characteristic) of a FeatureOfInterest.",
+          "label [en]: Actuatable Property"
+        ]
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/Actuation",
+        "namespace": "http://www.w3.org/ns/sosa/",
+        "label": "Actuation",
+        "aliases": [],
+        "definitions": [
+          "An Actuation carries out an (Actuation) Procedure to change the state of the world using an Actuator."
+        ],
+        "parents": [],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": [
+          "comment [en]: An Actuation carries out an (Actuation) Procedure to change the state of the world using an Actuator.",
+          "definition [en]: An Actuation carries out an (Actuation) Procedure to change the state of the world using an Actuator.",
+          "label [en]: Actuation"
+        ]
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/Actuator",
+        "namespace": "http://www.w3.org/ns/sosa/",
+        "label": "Actuator",
+        "aliases": [],
+        "definitions": [
+          "A device that is used by, or implements, an (Actuation) Procedure that changes the state of the world."
+        ],
+        "parents": [],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": [
+          "comment [en]: A device that is used by, or implements, an (Actuation) Procedure that changes the state of the world.",
+          "definition [en]: A device that is used by, or implements, an (Actuation) Procedure that changes the state of the world.",
+          "label [en]: Actuator"
+        ]
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/FeatureOfInterest",
+        "namespace": "http://www.w3.org/ns/sosa/",
+        "label": "Feature Of Interest",
+        "aliases": [],
+        "definitions": [
+          "The thing whose property is being estimated or calculated in the course of an Observation to arrive at a Result or whose property is being manipulated by an Actuator, or which is being sampled or transformed in an act of Sampling."
+        ],
+        "parents": [],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": [
+          "comment [en]: The thing whose property is being estimated or calculated in the course of an Observation to arrive at a Result or whose property is being manipulated by an Actuator, or which is being sampled or transformed in an act of Sampling.",
+          "definition [en]: The thing whose property is being estimated or calculated in the course of an Observation to arrive at a Result or whose property is being manipulated by an Actuator, or which is being sampled or transformed in an act of Sampling.",
+          "label [en]: Feature Of Interest"
+        ]
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/ObservableProperty",
+        "namespace": "http://www.w3.org/ns/sosa/",
+        "label": "Observable Property",
+        "aliases": [],
+        "definitions": [
+          "An observable quality (property, characteristic) of a FeatureOfInterest."
+        ],
+        "parents": [],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": [
+          "comment [en]: An observable quality (property, characteristic) of a FeatureOfInterest.",
+          "definition [en]: An observable quality (property, characteristic) of a FeatureOfInterest.",
+          "label [en]: Observable Property"
+        ]
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/Observation",
+        "namespace": "http://www.w3.org/ns/sosa/",
+        "label": "Observation",
+        "aliases": [],
+        "definitions": [
+          "Act of carrying out an (Observation) Procedure to estimate or calculate a value of a property of a FeatureOfInterest. Links to a Sensor to describe what made the Observation and how; links to an ObservableProperty to describe what the result is an estimate of, and to a FeatureOfInterest to detail what that property was associated with."
+        ],
+        "parents": [],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": [
+          "comment [en]: Act of carrying out an (Observation) Procedure to estimate or calculate a value of a property of a FeatureOfInterest. Links to a Sensor to describe what made the Observation and how; links to an ObservableProperty to describe what the result is an estimate of, and to a FeatureOfInterest to detail what that property was associated with.",
+          "definition [en]: Act of carrying out an (Observation) Procedure to estimate or calculate a value of a property of a FeatureOfInterest. Links to a Sensor to describe what made the Observation and how; links to an ObservableProperty to describe what the result is an estimate of, and to a FeatureOfInterest to detail what that property was associated with.",
+          "label [en]: Observation"
+        ]
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/Platform",
+        "namespace": "http://www.w3.org/ns/sosa/",
+        "label": "Platform",
+        "aliases": [],
+        "definitions": [
+          "A Platform is an entity that hosts other entities, particularly Sensors, Actuators, Samplers, and other Platforms."
+        ],
+        "parents": [],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": [
+          "comment [en]: A Platform is an entity that hosts other entities, particularly Sensors, Actuators, Samplers, and other Platforms.",
+          "definition [en]: A Platform is an entity that hosts other entities, particularly Sensors, Actuators, Samplers, and other Platforms.",
+          "label [en]: Platform"
+        ]
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/Procedure",
+        "namespace": "http://www.w3.org/ns/sosa/",
+        "label": "Procedure",
+        "aliases": [],
+        "definitions": [
+          "A workflow, protocol, plan, algorithm, or computational method specifying how to make an Observation, create a Sample, or make a change to the state of the world (via an Actuator). A Procedure is re-usable, and might be involved in many Observations, Samplings, or Actuations. It explains the steps to be carried out to arrive at reproducible results."
+        ],
+        "parents": [],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": [
+          "comment [en]: A workflow, protocol, plan, algorithm, or computational method specifying how to make an Observation, create a Sample, or make a change to the state of the world (via an Actuator). A Procedure is re-usable, and might be involved in many Observations, Samplings, or Actuations. It explains the steps to be carried out to arrive at reproducible results.",
+          "definition [en]: A workflow, protocol, plan, algorithm, or computational method specifying how to make an Observation, create a Sample, or make a change to the state of the world (via an Actuator). A Procedure is re-usable, and might be involved in many Observations, Samplings, or Actuations. It explains the steps to be carried out to arrive at reproducible results.",
+          "label [en]: Procedure"
+        ]
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/Result",
+        "namespace": "http://www.w3.org/ns/sosa/",
+        "label": "Result",
+        "aliases": [],
+        "definitions": [
+          "The Result of an Observation, Actuation, or act of Sampling. To store an observation's simple result value one can use the hasSimpleResult property."
+        ],
+        "parents": [],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": [
+          "comment [en]: The Result of an Observation, Actuation, or act of Sampling. To store an observation's simple result value one can use the hasSimpleResult property.",
+          "definition [en]: The Result of an Observation, Actuation, or act of Sampling. To store an observation's simple result value one can use the hasSimpleResult property.",
+          "label [en]: Result"
+        ]
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/Sample",
+        "namespace": "http://www.w3.org/ns/sosa/",
+        "label": "Sample",
+        "aliases": [],
+        "definitions": [
+          "Feature which is intended to be representative of a FeatureOfInterest on which Observations may be made.",
+          "A Sample is the result from an act of Sampling.",
+          "Physical samples are sometimes known as 'specimens'.",
+          "Samples are artifacts of an observational strategy, and have no significant function outside of their role in the observation process. The characteristics of the samples themselves are of little interest, except perhaps to the manager of a sampling campaign.\n\nA Sample is intended to sample some FatureOfInterest, so there is an expectation of at least one isSampleOf property. However, in some cases the identity, and even the exact type, of the sampled feature may not be known when observations are made using the sampling features."
+        ],
+        "parents": [],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": [
+          "comment [en]: A Sample is the result from an act of Sampling.",
+          "comment [en]: Feature which is intended to be representative of a FeatureOfInterest on which Observations may be made.",
+          "comment [en]: Physical samples are sometimes known as 'specimens'.",
+          "comment [en]: Samples are artifacts of an observational strategy, and have no significant function outside of their role in the observation process. The characteristics of the samples themselves are of little interest, except perhaps to the manager of a sampling campaign.\n\nA Sample is intended to sample some FatureOfInterest, so there is an expectation of at least one isSampleOf property. However, in some cases the identity, and even the exact type, of the sampled feature may not be known when observations are made using the sampling features.",
+          "definition [en]: Feature which is intended to be representative of a FeatureOfInterest on which Observations may be made.",
+          "label [en]: Sample"
+        ]
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/Sampler",
+        "namespace": "http://www.w3.org/ns/sosa/",
+        "label": "Sampler",
+        "aliases": [],
+        "definitions": [
+          "A device that is used by, or implements, a Sampling Procedure to create or transform one or more samples."
+        ],
+        "parents": [],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": [
+          "comment [en]: A device that is used by, or implements, a Sampling Procedure to create or transform one or more samples.",
+          "definition [en]: A device that is used by, or implements, a Sampling Procedure to create or transform one or more samples.",
+          "label [en]: Sampler"
+        ]
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/Sampling",
+        "namespace": "http://www.w3.org/ns/sosa/",
+        "label": "Sampling",
+        "aliases": [],
+        "definitions": [
+          "An act of Sampling carries out a sampling Procedure to create or transform one or more samples."
+        ],
+        "parents": [],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": [
+          "comment [en]: An act of Sampling carries out a sampling Procedure to create or transform one or more samples.",
+          "definition [en]: An act of Sampling carries out a sampling Procedure to create or transform one or more samples.",
+          "label [en]: Sampling"
+        ]
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/Sensor",
+        "namespace": "http://www.w3.org/ns/sosa/",
+        "label": "Sensor",
+        "aliases": [],
+        "definitions": [
+          "Device, agent (including humans), or software (simulation) involved in, or implementing, a Procedure. Sensors respond to a stimulus, e.g., a change in the environment, or input data composed from the results of prior Observations, and generate a Result. Sensors can be hosted by Platforms."
+        ],
+        "parents": [],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": [
+          "comment [en]: Device, agent (including humans), or software (simulation) involved in, or implementing, a Procedure. Sensors respond to a stimulus, e.g., a change in the environment, or input data composed from the results of prior Observations, and generate a Result. Sensors can be hosted by Platforms.",
+          "definition [en]: Device, agent (including humans), or software (simulation) involved in, or implementing, a Procedure. Sensors respond to a stimulus, e.g., a change in the environment, or input data composed from the results of prior Observations, and generate a Result. Sensors can be hosted by Platforms.",
+          "label [en]: Sensor"
+        ]
+      }
+    ],
+    "candidates": []
+  }
+}

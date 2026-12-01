@@ -1,0 +1,236 @@
+{
+  "created_at": "2026-11-30T18:46:30.538572-08:00",
+  "payload": {
+    "schema_version": 2,
+    "tool_version": "2.0.0",
+    "pipeline_version": "v2",
+    "direction": "source_to_lower",
+    "source": {
+      "path": "/Users/illyhoang/Projects/ontology-alignment/tests/fixtures/source.ttl",
+      "namespace": "https://example.org/source#",
+      "sha256": "4f8e11427bb09a1ec1c2c7f340693e72771a7e9e4828c13012fc37ebc157a8f2",
+      "triples": 14,
+      "class_count": 5,
+      "excluded_external_classes": 0,
+      "imports_not_loaded": []
+    },
+    "lower": {
+      "path": "/Users/illyhoang/Projects/ontology-alignment/tests/fixtures/lower.ttl",
+      "namespace": "https://example.org/lower#",
+      "sha256": "7247fdc720866e6013c9eee780b7701db1c4c99925638f3f780473ea49d4cff0",
+      "triples": 13,
+      "class_count": 5,
+      "excluded_external_classes": 0,
+      "imports_not_loaded": []
+    },
+    "settings": {
+      "model": "Snowflake/snowflake-arctic-embed-l-v2.0",
+      "revision": "ac6544c8a46e00af67e330e85a9028c66b8cfd9a",
+      "top_k": 5,
+      "minimum": 0.8,
+      "device": "cpu",
+      "encoding": "symmetric_document",
+      "scoring": "definition_first",
+      "packages": {
+        "rdflib": "7.5.0",
+        "sentence-transformers": "5.7.0",
+        "openpyxl": "3.1.5",
+        "numpy": "2.5.5",
+        "torch": "2.15.0"
+      }
+    },
+    "sources": [
+      {
+        "iri": "https://example.org/source#Bank",
+        "namespace": "https://example.org/source#",
+        "label": "Bank",
+        "aliases": [],
+        "definitions": [
+          "A financial institution that accepts deposits and lends money."
+        ],
+        "parents": [],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": [
+          "definition [en]: A financial institution that accepts deposits and lends money.",
+          "label [en]: Bank"
+        ]
+      },
+      {
+        "iri": "https://example.org/source#Car",
+        "namespace": "https://example.org/source#",
+        "label": "Car",
+        "aliases": [],
+        "definitions": [
+          "A road motor vehicle with four wheels used to transport people."
+        ],
+        "parents": [
+          "https://example.org/lower#Vehicle"
+        ],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": [
+          "definition [en]: A road motor vehicle with four wheels used to transport people.",
+          "label [en]: Car"
+        ]
+      },
+      {
+        "iri": "https://example.org/source#Moon",
+        "namespace": "https://example.org/source#",
+        "label": "Moon",
+        "aliases": [],
+        "definitions": [
+          "A natural satellite orbiting a planet."
+        ],
+        "parents": [],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": [
+          "definition [en]: A natural satellite orbiting a planet.",
+          "label [en]: Moon"
+        ]
+      },
+      {
+        "iri": "https://example.org/source#Physician",
+        "namespace": "https://example.org/source#",
+        "label": "Physician",
+        "aliases": [],
+        "definitions": [
+          "A qualified medical professional who diagnoses and treats human illness."
+        ],
+        "parents": [],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": [
+          "definition [en]: A qualified medical professional who diagnoses and treats human illness.",
+          "label [en]: Physician"
+        ]
+      },
+      {
+        "iri": "https://example.org/source#Unknown",
+        "namespace": "https://example.org/source#",
+        "label": "unknown",
+        "aliases": [],
+        "definitions": [],
+        "parents": [],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": []
+      }
+    ],
+    "targets": [
+      {
+        "iri": "https://example.org/lower#Doctor",
+        "namespace": "https://example.org/lower#",
+        "label": "Medical doctor",
+        "aliases": [],
+        "definitions": [
+          "A qualified medical professional who diagnoses and treats human illness."
+        ],
+        "parents": [],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": [
+          "definition [en]: A qualified medical professional who diagnoses and treats human illness.",
+          "label [en]: Medical doctor"
+        ]
+      },
+      {
+        "iri": "https://example.org/lower#Oven",
+        "namespace": "https://example.org/lower#",
+        "label": "Oven",
+        "aliases": [],
+        "definitions": [
+          "A heated chamber used to bake food."
+        ],
+        "parents": [],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": [
+          "definition [en]: A heated chamber used to bake food.",
+          "label [en]: Oven"
+        ]
+      },
+      {
+        "iri": "https://example.org/lower#RiverBank",
+        "namespace": "https://example.org/lower#",
+        "label": "Bank",
+        "aliases": [],
+        "definitions": [
+          "The sloping land along the side of a river or stream."
+        ],
+        "parents": [],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": [
+          "definition [en]: The sloping land along the side of a river or stream.",
+          "label [en]: Bank"
+        ]
+      },
+      {
+        "iri": "https://example.org/lower#Sparse",
+        "namespace": "https://example.org/lower#",
+        "label": "sparse",
+        "aliases": [],
+        "definitions": [],
+        "parents": [],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": []
+      },
+      {
+        "iri": "https://example.org/lower#Vehicle",
+        "namespace": "https://example.org/lower#",
+        "label": "Vehicle",
+        "aliases": [],
+        "definitions": [
+          "A means of transporting people or goods, including cars, boats and aircraft."
+        ],
+        "parents": [],
+        "restrictions": [],
+        "equivalents": [],
+        "disjoints": [],
+        "deprecated": false,
+        "annotations": [
+          "definition [en]: A means of transporting people or goods, including cars, boats and aircraft.",
+          "label [en]: Vehicle"
+        ]
+      }
+    ],
+    "candidates": [
+      {
+        "source_iri": "https://example.org/source#Physician",
+        "target_iri": "https://example.org/lower#Doctor",
+        "target_namespace": "https://example.org/lower#",
+        "score": 1.0,
+        "name_score": 0.2608695652173913,
+        "name_semantic_score": 0.7567681670188904,
+        "definition_score": 1.0,
+        "score_basis": "definition_similarity",
+        "evidence": [
+          "definition_similarity"
+        ],
+        "warnings": [],
+        "rank": 1
+      }
+    ]
+  }
+}
