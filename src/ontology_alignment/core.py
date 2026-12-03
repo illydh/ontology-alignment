@@ -24,8 +24,8 @@ SCHEMA = 2
 MODEL_CACHE = Path.home() / ".cache/ontology-alignment/models"
 OUTPUT_ROOT = Path("outputs/runs")
 RUN_TIMEZONE = ZoneInfo("America/Los_Angeles")
-DEFAULT_TOP_K = 5
-DEFAULT_MINIMUM = .80
+DEFAULT_TOP_K = 4
+DEFAULT_MINIMUM = .75
 MATCHING_SETTINGS = {"encoding": "symmetric_document", "scoring": "definition_first"}
 OBO = "http://www.geneontology.org/formats/oboInOwl#"
 LABELS = (SKOS.prefLabel, RDFS.label)
@@ -209,7 +209,8 @@ def score_pair(lexical, name_semantic, definition):
     return min(lexical, name_semantic), "name_similarity_without_two_definitions"
 
 
-def rank_candidates(sources, targets, encoder, top_k=DEFAULT_TOP_K, minimum=DEFAULT_MINIMUM):
+def rank_candidates(sources, targets, encoder, top_k=DEFAULT_TOP_K, minimum=DEFAULT_MINIMUM,
+                    *, include_alternatives=False):
     if not 1 <= top_k <= 1000 or not 0 <= minimum <= 1:
         raise ValueError("top-k must be 1..1000; minimum must be 0..1")
     records = sources + targets
@@ -234,20 +235,22 @@ def rank_candidates(sources, targets, encoder, top_k=DEFAULT_TOP_K, minimum=DEFA
             if i in definition_vectors and j in definition_vectors:
                 definition = float(np.clip(definition_vectors[i] @ definition_vectors[j], 0, 1))
             score, basis = score_pair(lexical, name_semantic, definition)
-            if score < minimum:
+            if score < minimum and not include_alternatives:
                 continue
-            warnings = warnings_for(source, target)
-            if definition is None:
+            rows.append((j, {"source_iri": source.iri, "target_iri": target.iri,
+                             "target_namespace": target.namespace, "score": score,
+                             "name_score": lexical, "name_semantic_score": name_semantic,
+                             "definition_score": definition, "score_basis": basis}))
+        rows.sort(key=lambda item: (-item[1]["score"], item[1]["target_iri"]))
+        if rows and rows[0][1]["score"] < minimum:
+            continue
+        for rank, (j, row) in enumerate(rows[:top_k], 1):
+            warnings = warnings_for(source, records[j])
+            if row["definition_score"] is None:
                 warnings.append("Name-based candidate; equivalence needs review")
             if any(truncated(text) for text in (names[i], names[j], definitions[i], definitions[j]) if text):
                 warnings.append("Model input truncated; inspect full evidence in run JSON")
-            rows.append({"source_iri": source.iri, "target_iri": target.iri,
-                         "target_namespace": target.namespace, "score": score,
-                         "name_score": lexical, "name_semantic_score": name_semantic,
-                         "definition_score": definition, "score_basis": basis,
-                         "warnings": warnings})
-        rows.sort(key=lambda row: (-row["score"], row["target_iri"]))
-        candidates.extend(dict(row, rank=n) for n, row in enumerate(rows[:top_k], 1))
+            candidates.append(dict(row, rank=rank, warnings=warnings))
     return candidates
 
 
@@ -258,12 +261,14 @@ def build_run(source, lower, source_namespace, lower_namespace, encoder, *, top_
     targets, lower_meta = extract(lower, lower_namespace)
     if source_meta["sha256"] == lower_meta["sha256"]:
         raise ValueError("Source and lower inputs must be distinct, including file copies")
-    candidates = rank_candidates(sources, targets, encoder, top_k, minimum)
+    choices = rank_candidates(sources, targets, encoder, top_k, minimum, include_alternatives=True)
+    candidates = [choice for choice in choices if choice["score"] >= minimum]
+    alternatives = [choice for choice in choices if choice["score"] < minimum]
     packages = {p: version(p) for p in ("rdflib", "sentence-transformers", "openpyxl", "numpy", "torch")}
     payload = {"schema_version": SCHEMA, "tool_version": __version__, "direction": "source_to_lower", "source": source_meta,
                "lower": lower_meta, "settings": {"model": MODEL, "revision": REVISION,
                "top_k": top_k, "minimum": minimum, "device": "cpu",
                **MATCHING_SETTINGS, "packages": packages},
                "sources": [asdict(c) for c in sources], "targets": [asdict(c) for c in targets],
-               "candidates": candidates}
+               "candidates": candidates, "alternatives": alternatives}
     return {"created_at": datetime.now(RUN_TIMEZONE).isoformat(), "payload": payload}

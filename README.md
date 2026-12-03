@@ -31,9 +31,14 @@ Runs share the dated `outputs/runs/YYYY-MM-DD/` tree. Directory names use Los An
 outputs/runs/YYYY-MM-DD/HHMMSS-microseconds-org-sosa/
   candidates.xlsx
   run.json
+  inputs/
+    org.ttl
+    sosa.ttl
 ```
 
-The workbook has one `Candidates` sheet: ranked pairs first, then a manual-selection table with one row per source class. `final_classiri` and `final_label` start blank; `destination_namespace` is set to the lower namespace. A reviewer may enter any lower class URI, even if it was not ranked. No decision status, review validator, dropdown, or approval/export program is used. `run.json` holds evidence and run metadata, not an immutable review contract.
+The `Candidates` sheet shows one column per qualifying source class, with numbered choices listed vertically. Final selections go in the yellow `final_classiri` and `final_label` cells, and `destination_namespace` is prefilled with the lower namespace. Reviewers may enter any lower class URI. Full definitions, source/target inventories, and run settings are available in `run.json`.
+
+Each alignment run includes copies of both input Turtle files under `inputs/`. The `snapshot` fields in `run.json` give their paths relative to the run directory. Use those files as inputs when repeating a run.
 
 In the Merge design, `destination_namespace` is the namespace for newly minted class IRIs. Verified duplicates reuse an existing source IRI for redirected references.
 
@@ -52,7 +57,7 @@ Both sides use the same unprompted Snowflake encoding.
 2. If both classes have definitions, use their definition similarity.
 3. Otherwise, an exact normalized name or synonym scores 1. For fuzzy names, use the lower of character similarity and semantic similarity. Flag all name-based suggestions for manual review.
 
-The default is five candidates per source class, with a minimum score of 0.80. Class extraction, ranking, and run metadata live in `core.py`. The pair-scoring rule is the small `score_pair` function, which can be checked without loading the model. The CLI handles file output, and the Excel writer uses the run record.
+By default a source class appears if at least one candidate scores 0.75 or higher. The workbook lists its top four eligible choices and flags any lower scores. The run JSON stores passing pairs in `candidates` and below-cutoff choices in `alternatives`. Class extraction, ranking, and run metadata live in `core.py`. The pair-scoring rule is the small `score_pair` function, which can be checked without loading the model. The CLI handles file output, and the Excel writer uses the run record.
 
 ## Verify
 
@@ -62,6 +67,6 @@ MODEL_CACHE_DIR="$HOME/.cache/ontology-alignment/models" .venv/bin/python -m pyt
 .venv/bin/python -m ontology_alignment.evaluate
 ```
 
-The second command also exercises the cached model offline. The benchmark writes `benchmark.json` and reports precision and recall against the local Conference references. See [test-data provenance](data/README.md).
+The second command also exercises the cached model offline. The benchmark writes `benchmark.json` and reports precision and recall against the local Conference references using the historical top-five and 0.80 cutoff. See [test-data provenance](data/README.md).
 
 See [validation results](docs/validation.md) for expected outcomes. Earlier implementations are available through Git history.

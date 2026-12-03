@@ -5,9 +5,14 @@ from datetime import datetime
 import json
 from pathlib import Path
 
-from .core import (DEFAULT_MINIMUM, DEFAULT_TOP_K, MATCHING_SETTINGS, MODEL, MODEL_CACHE, OUTPUT_ROOT,
+from .core import (MATCHING_SETTINGS, MODEL, MODEL_CACHE, OUTPUT_ROOT,
                       REVISION, RUN_TIMEZONE, LocalEncoder, create_run_directory,
                       digest, extract, local_name, normalize, rank_candidates)
+
+
+# Keep the reference comparison reproducible across review defaults.
+BENCHMARK_TOP_K = 5
+BENCHMARK_MINIMUM = .80
 
 
 def metrics(predicted, reference):
@@ -50,7 +55,7 @@ def evaluate(data_dir, encoder):
         left, right = records[source], records[lower]
         left_ids, right_ids = {c.iri for c in left}, {c.iri for c in right}
         reference = {(a, b) for a, b in pair["equivalences"] if a in left_ids and b in right_ids}
-        candidates = rank_candidates(left, right, encoder)
+        candidates = rank_candidates(left, right, encoder, top_k=BENCHMARK_TOP_K, minimum=BENCHMARK_MINIMUM)
         predictions = {"candidates_at_5": {(c["source_iri"], c["target_iri"]) for c in candidates},
                        "top_1": {(c["source_iri"], c["target_iri"]) for c in candidates if c["rank"] == 1},
                        "exact_name_baseline": {(a.iri, b.iri) for a in left for b in right
@@ -62,7 +67,7 @@ def evaluate(data_dir, encoder):
             all_predictions[name].update((key, a, b) for a, b in pred)
     return {"evaluated_at": datetime.now(RUN_TIMEZONE).isoformat(), "dataset": manifest["dataset"],
             "reference": "Public ra1 class equivalences only; not official OAEI competition results",
-            "settings": {"model": MODEL, "revision": REVISION, "top_k": DEFAULT_TOP_K, "minimum": DEFAULT_MINIMUM, **MATCHING_SETTINGS},
+            "settings": {"model": MODEL, "revision": REVISION, "top_k": BENCHMARK_TOP_K, "minimum": BENCHMARK_MINIMUM, **MATCHING_SETTINGS},
             "threshold_tuned_on_reference": False,
             "class_count": sum(map(len, records.values())),
             "classes_without_definitions": sum(not c.definitions for rs in records.values() for c in rs),

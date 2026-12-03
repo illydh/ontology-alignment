@@ -1,6 +1,7 @@
 """Generate candidates; final choices are entered directly into Excel."""
 
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 import sys
@@ -8,6 +9,33 @@ import sys
 from .core import (DEFAULT_MINIMUM, DEFAULT_TOP_K, MODEL_CACHE, OUTPUT_ROOT,
                       LocalEncoder, build_run, create_run_directory, setup_model)
 from .workbook import write_workbook
+
+
+def save_input_snapshots(run, output):
+    payload = run["payload"]
+    roles = ("source", "lower")
+    originals = [Path(payload[role]["path"]) for role in roles]
+    same_name = originals[0].name.casefold() == originals[1].name.casefold()
+
+    snapshots = []
+    for role, original in zip(roles, originals):
+        data = original.read_bytes()
+        if sha256(data).hexdigest() != payload[role]["sha256"]:
+            raise ValueError(f"{role.capitalize()} input changed during alignment: {original.name}")
+        folder = Path("inputs") / role if same_name else Path("inputs")
+        relative = folder / original.name
+        snapshots.append((role, relative, data))
+
+    for role, relative, data in snapshots:
+        destination = output / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            with destination.open("xb") as handle:
+                handle.write(data)
+        except FileExistsError:
+            if destination.read_bytes() != data:
+                raise ValueError(f"A different input snapshot already exists: {destination}")
+        payload[role]["snapshot"] = relative.as_posix()
 
 
 def main(argv=None):
@@ -33,9 +61,12 @@ def main(argv=None):
                             LocalEncoder(args.model_cache_dir), top_k=args.top_k,
                             minimum=args.minimum)
             output = create_run_directory(args.output_root, args.label)
+            save_input_snapshots(run, output)
             write_workbook(run, output / "candidates.xlsx")
             (output / "run.json").write_text(json.dumps(run, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
-            print(json.dumps({"output_dir": str(output), "candidates": len(run["payload"]["candidates"])}))
+            payload = run["payload"]
+            print(json.dumps({"output_dir": str(output), "candidates": len(payload["candidates"]),
+                              "alternatives": len(payload["alternatives"])}))
         return 0
     except (ValueError, OSError) as exc:
         print(str(exc), file=sys.stderr)

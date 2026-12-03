@@ -11,7 +11,7 @@ from ontology_alignment import cli
 from ontology_alignment.core import (MODEL, build_run, create_run_directory, digest, extract, name_score,
                                          normalize, normalized_names, rank_candidates, score_pair)
 from ontology_alignment.evaluate import metrics
-from ontology_alignment.workbook import write_workbook, SELECTION_HEADERS
+from ontology_alignment.workbook import write_workbook
 
 FIXTURES = Path(__file__).parent / "fixtures"
 SOURCE_NS = "https://example.org/source#"
@@ -120,25 +120,88 @@ def test_names_and_definitions_are_embedded_separately():
     assert encoder.calls == [10, 8]
 
 
-def test_workbook_has_only_candidates_and_bottom_selection(tmp_path):
-    run = run_record(minimum=1)
-    run["payload"]["sources"][0]["label"] = '=HYPERLINK("https://example.invalid","label")'
+def test_workbook_lists_ranked_choices_under_matched_source_columns(tmp_path):
+    run = run_record(top_k=2, minimum=0)
+    payload = run["payload"]
+    first, second = payload["sources"][:2]
+    first["label"] = '=HYPERLINK("https://example.invalid","label")'
+    payload["candidates"] = [
+        c for c in payload["candidates"]
+        if c["source_iri"] == first["iri"] or (c["source_iri"] == second["iri"] and c["rank"] == 1)
+    ]
     path = tmp_path / "candidates.xlsx"
     write_workbook(run, path)
     wb = load_workbook(path)
     assert wb.sheetnames == ["Candidates"]
     sheet = wb.active
+    assert sheet.max_column == 4 and sheet.freeze_panes == "C7"
+    assert [sheet["C6"].value, sheet["D6"].value] == [first["label"], second["label"]]
+    assert sheet["C6"].data_type == "s"
+    assert [sheet["C7"].value, sheet["D7"].value] == [first["iri"], second["iri"]]
+    assert [sheet["B9"].value, sheet["B15"].value] == ["Choice 1", "Choice 2"]
+    ranked_iris = {record["iri"]: record["label"] for record in payload["targets"]}
+    assert sheet["C9"].value == ranked_iris[payload["candidates"][0]["target_iri"]]
+    assert sheet["C10"].value == payload["candidates"][0]["target_iri"]
+    assert sheet["C11"].value == payload["candidates"][0]["score"]
+    assert sheet["D15"].value is None
+    row_labels = {row[0].value: row[0].row for row in sheet["B6:B24"]}
+    assert all("definition" not in label.lower() for label in row_labels if label)
+    for column in (3, 4):
+        assert sheet.cell(row_labels["final_classiri"], column).value is None
+        assert sheet.cell(row_labels["final_label"], column).value is None
+        assert sheet.cell(row_labels["destination_namespace"], column).value == LOWER_NS
+    assert row_labels["Final selection"] > row_labels["Choice 2"]
     assert not sheet.data_validations.dataValidation
-    assert sheet["C7"].data_type == "s"
-    table = sheet.tables["FinalSelection"]
-    from openpyxl.utils.cell import range_boundaries
-    _, first, _, last = range_boundaries(table.ref)
-    assert first > 6 + len(run["payload"]["sources"])
-    assert [sheet.cell(first, c).value for c in range(2, 7)] == SELECTION_HEADERS
-    assert last - first == 5
-    for row in range(first + 1, last + 1):
-        assert sheet.cell(row, 4).value is None and sheet.cell(row, 5).value is None
-        assert sheet.cell(row, 6).value == LOWER_NS
+    wb.close()
+
+
+def test_workbook_shows_low_scores_only_for_sources_that_meet_cutoff(tmp_path):
+    source = tmp_path / "source.ttl"
+    lower = tmp_path / "lower.ttl"
+    source.write_text(
+        "@prefix owl: <http://www.w3.org/2002/07/owl#> .\n"
+        f"<{SOURCE_NS}Sensor> a owl:Class; owl:disjointWith <{LOWER_NS}Excluded> .\n"
+        f"<{SOURCE_NS}Unrelated> a owl:Class .\n"
+    )
+    lower.write_text(
+        "@prefix owl: <http://www.w3.org/2002/07/owl#> .\n"
+        "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n"
+        + f'<{LOWER_NS}Excluded> a owl:Class; rdfs:label "Sensor" .\n'
+        + "".join(f"<{LOWER_NS}{name}> a owl:Class .\n"
+                  for name in ("Sensor", "Instrument", "Actuator", "PressureGauge", "Transducer", "Thermometer"))
+    )
+    run = build_run(source, lower, SOURCE_NS, LOWER_NS, Encoder())
+    payload = run["payload"]
+    assert [c["target_iri"] for c in payload["candidates"]] == [LOWER_NS + "Sensor"]
+    assert [c["rank"] for c in payload["alternatives"]] == [2, 3, 4]
+    assert all(c["source_iri"] == SOURCE_NS + "Sensor" and c["score"] < .75
+               and c["target_iri"] != LOWER_NS + "Excluded"
+               for c in payload["alternatives"])
+    assert payload["candidates"] == rank_candidates(extract(source, SOURCE_NS)[0], extract(lower, LOWER_NS)[0], Encoder())
+
+    path = tmp_path / "candidates.xlsx"
+    write_workbook(run, path)
+    wb = load_workbook(path)
+    sheet = wb.active
+    assert sheet.max_column == 3 and sheet["C7"].value == SOURCE_NS + "Sensor"
+    assert "Below cutoff" not in sheet["C13"].value
+    for choice in payload["alternatives"]:
+        row = 9 + (choice["rank"] - 1) * 6
+        assert sheet.cell(row, 2).value == f"Choice {choice['rank']}"
+        assert sheet.cell(row + 1, 3).value == choice["target_iri"]
+        assert sheet.cell(row + 4, 3).value.startswith("Below cutoff (0.75)")
+        assert sheet.cell(row + 2, 3).fill.fgColor.rgb.endswith("FCE8E6")
+    wb.close()
+
+
+def test_workbook_with_no_candidates_shows_no_class_columns(tmp_path):
+    run = run_record()
+    run["payload"]["candidates"] = []
+    path = tmp_path / "candidates.xlsx"
+    write_workbook(run, path)
+    wb = load_workbook(path)
+    assert wb.active["B5"].value == "No candidate pairs pass the matching rules."
+    assert wb.active.max_column == 2
     wb.close()
 
 
@@ -158,10 +221,32 @@ def test_cli_writes_workbook_and_run_record(tmp_path, monkeypatch):
                         "--output-root", str(tmp_path)]) == 0
     records = list(tmp_path.glob("*/*/run.json"))
     assert len(records) == 1
-    assert {p.name for p in records[0].parent.iterdir()} == {"run.json", "candidates.xlsx"}
-    assert json.loads(records[0].read_text())["payload"]["settings"]["model"] == "Snowflake/snowflake-arctic-embed-l-v2.0"
+    assert {p.name for p in records[0].parent.iterdir()} == {"run.json", "candidates.xlsx", "inputs"}
+    payload = json.loads(records[0].read_text())["payload"]
+    assert payload["settings"]["model"] == MODEL
+    assert payload["settings"]["minimum"] == .75 and payload["settings"]["top_k"] == 4
+    for role in ("source", "lower"):
+        snapshot = records[0].parent / payload[role]["snapshot"]
+        assert snapshot.read_bytes() == (FIXTURES / f"{role}.ttl").read_bytes()
+        assert payload[role]["snapshot"] == f"inputs/{role}.ttl"
     with pytest.raises(SystemExit):
         cli.main(["validate-review"])
+
+
+def test_input_snapshots_keep_same_filename_in_separate_folders(tmp_path):
+    inputs = []
+    for role in ("source", "lower"):
+        ontology = tmp_path / role / "ontology.ttl"
+        ontology.parent.mkdir()
+        ontology.write_bytes((FIXTURES / f"{role}.ttl").read_bytes())
+        inputs.append(ontology)
+    run = build_run(*inputs, SOURCE_NS, LOWER_NS, Encoder())
+    output = tmp_path / "run"
+    cli.save_input_snapshots(run, output)
+    cli.save_input_snapshots(run, output)
+    for role, original in zip(("source", "lower"), inputs):
+        assert run["payload"][role]["snapshot"] == f"inputs/{role}/ontology.ttl"
+        assert (output / run["payload"][role]["snapshot"]).read_bytes() == original.read_bytes()
 
 
 def test_evaluation_counts_and_official_inputs():
