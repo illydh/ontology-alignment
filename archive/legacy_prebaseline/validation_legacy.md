@@ -37,4 +37,4 @@ Precision is the share of suggestions present in the reference. Recall is the sh
 
 These are exploratory **candidate retrieval** results against public ra1. They are not official OAEI competition scores, human-reviewed approval precision, or a production accuracy claim. No matches were automatically accepted. The future merge function must remain gated on validated human decisions. Before adding automatic acceptance, improve the method and evaluate it on separately held-out, reviewed examples.
 
-Detailed per-pair counts are saved in `outputs/initial/benchmark.json`. Example workbooks and their original run records are in `outputs/initial/org-sosa` and `outputs/initial/controlled`.
+Detailed per-pair counts are saved in `outputs/runs/2026-11-30/164341-475553-legacy-prebaseline-benchmark/benchmark_legacy.json`. Example workbooks and their original run records are in `outputs/runs/2026-11-30/164726-865566-legacy-prebaseline-org-sosa/` and `outputs/runs/2026-11-30/164726-845464-legacy-prebaseline-controlled/`.
