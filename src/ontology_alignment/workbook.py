@@ -9,7 +9,7 @@ from openpyxl.worksheet.table import Table, TableStyleInfo
 from openpyxl.workbook.properties import CalcProperties
 
 CANDIDATE_HEADERS = ["source_iri", "source_label", "rank", "candidate_iri", "candidate_label",
-                     "score", "name_score", "semantic_score", "source_definition", "candidate_definition", "warnings"]
+                     "score", "name_score", "definition_score", "source_definition", "candidate_definition", "warnings"]
 SELECTION_HEADERS = ["source_iri", "source_label", "final_classiri", "final_label", "destination_namespace"]
 
 
@@ -32,9 +32,9 @@ def write_workbook(run, output):
             target = targets[candidate["target_iri"]] if candidate else None
             rows.append([source["iri"], source["label"], candidate["rank"] if candidate else None,
                          target["iri"] if target else None, target["label"] if target else None,
-                         *[candidate[key] if candidate else None for key in ("score", "name_score", "semantic_score")],
+                         *[candidate[key] if candidate else None for key in ("score", "name_score", "definition_score")],
                          "\n".join(source["definitions"])[:500], "\n".join(target["definitions"])[:500] if target else None,
-                         "; ".join(candidate["warnings"]) if candidate else "No candidates above cutoff"])
+                         "; ".join(candidate["warnings"]) if candidate else "No candidates pass matching rules"])
     wb = Workbook()
     sheet = wb.active
     sheet.title = "Candidates"
@@ -44,7 +44,7 @@ def write_workbook(run, output):
     widths = [58, 27, 38, 58, 42, 18, 15, 17, 70, 70, 48]
     for col, width in enumerate(widths, 2):
         sheet.column_dimensions[sheet.cell(1, col).column_letter].width = width
-    sheet["B2"] = "Ontology alignment candidates (v1)"
+    sheet["B2"] = "Ontology alignment candidates"
     sheet["B3"] = "Candidates"
     sheet["B5"] = f"Model: {p['settings']['model']}. Scores rank suggestions. Enter final selections below the candidate table."
     for cell in sheet["B2:L2"][0]:
@@ -72,7 +72,7 @@ def write_workbook(run, output):
         area.tableStyleInfo = TableStyleInfo(name="TableStyleLight1", showRowStripes=False)
         sheet.add_table(area)
 
-    table(6, CANDIDATE_HEADERS, rows, "CandidatesV1")
+    table(6, CANDIDATE_HEADERS, rows, "RankedCandidates")
     for row in sheet.iter_rows(min_row=7, max_row=6 + len(rows), min_col=7, max_col=9):
         for cell in row:
             cell.number_format = "0.000"
@@ -80,7 +80,7 @@ def write_workbook(run, output):
     sheet.cell(selection_title, 2, "Final selection — leave final_classiri blank when none is selected")
     sheet.cell(selection_title, 2).font = Font(name="Helvetica Neue", size=10, bold=True)
     selections = [[c["iri"], c["label"], None, None, p["lower"]["namespace"]] for c in p["sources"]]
-    table(selection_title + 1, SELECTION_HEADERS, selections, "FinalSelectionV1")
+    table(selection_title + 1, SELECTION_HEADERS, selections, "FinalSelection")
     for row in sheet.iter_rows(min_row=selection_title + 2, max_row=selection_title + 1 + len(selections), min_col=4, max_col=5):
         for cell in row:
             cell.fill = PatternFill("solid", fgColor="FFF2CC")

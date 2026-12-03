@@ -27,7 +27,7 @@ Dataset citation requested by OAEI: Ondřej Zamazal and Vojtěch Svátek, *The T
 To reproduce conversion, download `conference.zip` and `reference-alignment.zip` from the official page, then run:
 
 ```sh
-.venv/bin/python scripts/prepare_benchmark_v1.py \
+.venv/bin/python scripts/prepare_benchmark.py \
   --ontologies /path/to/conference.zip \
   --references /path/to/reference-alignment.zip \
   --output-dir /path/to/new-empty-directory

@@ -1,10 +1,13 @@
+"""Compare the current matcher with reference equivalences on local benchmark inputs."""
+
 import argparse
 from datetime import datetime
 import json
 from pathlib import Path
 
-from .core_v1 import LocalEncoder, MODEL, REVISION, digest, extract, normalize, local_name, rank_candidates
-from .paths_v1 import MODEL_CACHE, OUTPUT_ROOT, PIPELINE_VERSION, RUN_TIMEZONE, create_run_directory
+from .core import (DEFAULT_MINIMUM, DEFAULT_TOP_K, MATCHING_SETTINGS, MODEL, MODEL_CACHE, OUTPUT_ROOT,
+                      REVISION, RUN_TIMEZONE, LocalEncoder, create_run_directory,
+                      digest, extract, local_name, normalize, rank_candidates)
 
 
 def metrics(predicted, reference):
@@ -20,23 +23,15 @@ def metrics(predicted, reference):
 class EvaluationEncoder:
     # Reuse vectors within this benchmark process only. Nothing is saved to disk.
     def __init__(self, encoder):
-        self.encoder, self.vectors = encoder, {}
+        self.encoder = encoder
+        self.vectors = {}
+        self.truncated = encoder.truncated
 
-    def _encode(self, texts, role):
-        missing = list(dict.fromkeys(t for t in texts if (role, t) not in self.vectors))
+    def encode(self, texts):
+        missing = list(dict.fromkeys(text for text in texts if text not in self.vectors))
         if missing:
-            encode = self.encoder.encode_queries if role == "query" else self.encoder.encode_documents
-            self.vectors.update(((role, t), v) for t, v in zip(missing, encode(missing)))
-        return [self.vectors[(role, t)] for t in texts]
-
-    def encode_queries(self, texts):
-        return self._encode(texts, "query")
-
-    def encode_documents(self, texts):
-        return self._encode(texts, "document")
-
-    def truncated(self, text, is_query=False):
-        return self.encoder.truncated(text, is_query=is_query)
+            self.vectors.update(zip(missing, self.encoder.encode(missing), strict=True))
+        return [self.vectors[text] for text in texts]
 
 
 def evaluate(data_dir, encoder):
@@ -65,9 +60,9 @@ def evaluate(data_dir, encoder):
         all_reference.update((key, a, b) for a, b in reference)
         for name, pred in predictions.items():
             all_predictions[name].update((key, a, b) for a, b in pred)
-    return {"pipeline_version": PIPELINE_VERSION, "evaluated_at": datetime.now(RUN_TIMEZONE).isoformat(), "dataset": manifest["dataset"],
+    return {"evaluated_at": datetime.now(RUN_TIMEZONE).isoformat(), "dataset": manifest["dataset"],
             "reference": "Public ra1 class equivalences only; not official OAEI competition results",
-            "settings": {"model": MODEL, "revision": REVISION, "top_k": 5, "minimum": .65, "name_weight": .4},
+            "settings": {"model": MODEL, "revision": REVISION, "top_k": DEFAULT_TOP_K, "minimum": DEFAULT_MINIMUM, **MATCHING_SETTINGS},
             "threshold_tuned_on_reference": False,
             "class_count": sum(map(len, records.values())),
             "classes_without_definitions": sum(not c.definitions for rs in records.values() for c in rs),
@@ -82,7 +77,7 @@ def main():
     parser.add_argument("--output-root", type=Path, default=OUTPUT_ROOT)
     args = parser.parse_args()
     result = evaluate(args.data_dir, LocalEncoder(args.model_cache_dir))
-    output = create_run_directory(args.output_root, "benchmark") / "benchmark_v1.json"
+    output = create_run_directory(args.output_root, "benchmark") / "benchmark.json"
     output.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps({"output": str(output), **result["micro_average"]}, indent=2))
 

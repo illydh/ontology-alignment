@@ -1,23 +1,32 @@
+"""Read class evidence, score candidate pairs, and record a run."""
+
 from dataclasses import asdict, dataclass
 from datetime import datetime
-from .paths_v1 import PIPELINE_VERSION, RUN_TIMEZONE
 from difflib import SequenceMatcher
+from functools import cache
 from hashlib import sha256
 from importlib.metadata import version
 from pathlib import Path
 import re
 import unicodedata
 from urllib.parse import unquote, urlsplit
+from zoneinfo import ZoneInfo
 
 import numpy as np
 from rdflib import BNode, Graph, Literal, URIRef
 from rdflib.namespace import OWL, RDF, RDFS, SKOS
 
-__version__ = "1.0.0"
+from . import __version__
 
 MODEL = "Snowflake/snowflake-arctic-embed-l-v2.0"
 REVISION = "ac6544c8a46e00af67e330e85a9028c66b8cfd9a"
-SCHEMA = 1
+SCHEMA = 2
+MODEL_CACHE = Path.home() / ".cache/ontology-alignment/models"
+OUTPUT_ROOT = Path("outputs/runs")
+RUN_TIMEZONE = ZoneInfo("America/Los_Angeles")
+DEFAULT_TOP_K = 5
+DEFAULT_MINIMUM = .80
+MATCHING_SETTINGS = {"encoding": "symmetric_document", "scoring": "definition_first"}
 OBO = "http://www.geneontology.org/formats/oboInOwl#"
 LABELS = (SKOS.prefLabel, RDFS.label)
 ALIASES = (SKOS.altLabel, URIRef(OBO + "hasExactSynonym"), URIRef(OBO + "hasRelatedSynonym"))
@@ -37,6 +46,14 @@ class ClassRecord:
     disjoints: list[str]
     deprecated: bool
     annotations: list[str]
+
+
+def create_run_directory(root=OUTPUT_ROOT, label="alignment", now=None):
+    now = (now or datetime.now(RUN_TIMEZONE)).astimezone(RUN_TIMEZONE)
+    label = re.sub(r"[^a-zA-Z0-9_-]+", "-", label).strip("-") or "alignment"
+    path = Path(root) / now.strftime("%Y-%m-%d") / f"{now:%H%M%S-%f}-{label}"
+    path.mkdir(parents=True, exist_ok=False)
+    return path
 
 
 def digest(path):
@@ -95,7 +112,8 @@ def extract(path, namespace):
     graph = Graph()
     try:
         # Parse bytes with a fixed base: no imports or remote document loading.
-        graph.parse(data=path.read_bytes(), format="turtle", publicID=path.as_uri())
+        data = path.read_bytes()
+        graph.parse(data=data, format="turtle", publicID=path.as_uri())
     except Exception as exc:
         raise ValueError(f"Cannot parse Turtle input {path.name}: {exc}") from exc
     declared = {s for kind in (OWL.Class, RDFS.Class) for s in graph.subjects(RDF.type, kind)
@@ -122,54 +140,47 @@ def extract(path, namespace):
             any(v.toPython() is True for v in graph.objects(subject, OWL.deprecated) if isinstance(v, Literal)),
             sorted({f"{local_name(p)} [{o.language or 'untagged'}]: {o}" for p, o in graph.predicate_objects(subject)
                     if isinstance(o, Literal) and p in LABELS + ALIASES + DEFINITIONS})))
-    meta = {"path": str(path), "namespace": namespace, "sha256": digest(path),
+    meta = {"path": str(path), "namespace": namespace, "sha256": sha256(data).hexdigest(),
             "triples": len(graph), "class_count": len(records),
             "excluded_external_classes": len(declared) - len(owned),
             "imports_not_loaded": sorted(str(v) for v in graph.objects(None, OWL.imports))}
     return records, meta
 
 
-def name_score(source, target):
-    left = {normalize(v) for v in [source.label, local_name(source.iri)] + source.aliases} - {""}
-    right = {normalize(v) for v in [target.label, local_name(target.iri)] + target.aliases} - {""}
+def normalized_names(record):
+    return {normalize(v) for v in [record.label, local_name(record.iri)] + record.aliases} - {""}
+
+
+def name_score(left, right):
+    if left & right:
+        return 1.
     return max((SequenceMatcher(None, a, b, autojunk=False).ratio() for a in left for b in right), default=0.)
 
 
-def semantic_text(record):
-    # Labels first so the model's token limit cannot discard class identity.
-    parts = [record.label] + record.aliases[:8] + record.definitions
-    parts += ["Parent: " + normalize(local_name(p)) for p in record.parents]
-    parts += record.restrictions
-    return ". ".join(dict.fromkeys(parts))
+def load_model(model_cache_dir, *, local_only):
+    from sentence_transformers import SentenceTransformer
+    return SentenceTransformer(MODEL, revision=REVISION, cache_folder=str(model_cache_dir),
+                               local_files_only=local_only, device="cpu", trust_remote_code=False)
 
 
 class LocalEncoder:
     def __init__(self, model_cache_dir):
-        from sentence_transformers import SentenceTransformer
         try:
-            self.model = SentenceTransformer(MODEL, revision=REVISION, cache_folder=str(model_cache_dir),
-                                             local_files_only=True, device="cpu", trust_remote_code=False)
+            self.model = load_model(model_cache_dir, local_only=True)
         except OSError as exc:
             raise ValueError("Local model unavailable. Run ontology-align setup-model first.") from exc
         self.max_tokens = self.model.max_seq_length
 
-    def encode_queries(self, texts):
-        return self.model.encode(texts, prompt_name="query", normalize_embeddings=True,
-                                 show_progress_bar=False, convert_to_numpy=True, batch_size=4)
-
-    def encode_documents(self, texts):
+    def encode(self, texts):
         return self.model.encode(texts, normalize_embeddings=True, show_progress_bar=False,
                                  convert_to_numpy=True, batch_size=4)
 
-    def truncated(self, text, is_query=False):
-        prefix = self.model.prompts.get("query", "") if is_query else ""
-        return len(self.model.tokenizer.encode(prefix + text, truncation=False)) > self.max_tokens
+    def truncated(self, text):
+        return len(self.model.tokenizer.encode(text, truncation=False)) > self.max_tokens
 
 
 def setup_model(model_cache_dir):
-    from sentence_transformers import SentenceTransformer
-    SentenceTransformer(MODEL, revision=REVISION, cache_folder=str(model_cache_dir),
-                        local_files_only=False, device="cpu", trust_remote_code=False)
+    load_model(model_cache_dir, local_only=False)
 
 
 def warnings_for(source, target):
@@ -178,71 +189,81 @@ def warnings_for(source, target):
         warnings.append("Source definition missing")
     if not target.definitions:
         warnings.append("Target definition missing")
-    if target.iri in source.parents or source.iri in target.parents:
-        warnings.append("Explicit subclass relation: check broader/narrower meaning")
-    if target.iri in source.disjoints or source.iri in target.disjoints:
-        warnings.append("Explicit disjointness: conflicts with equivalence")
     if source.deprecated or target.deprecated:
         warnings.append("Deprecated class")
     return warnings
 
 
-def rank_candidates(sources, targets, encoder, top_k=5, minimum=.65, name_weight=.4):
-    if not 1 <= top_k <= 1000 or not 0 <= minimum <= 1 or not 0 <= name_weight <= 1:
-        raise ValueError("top-k must be 1..1000; minimum and name-weight must be 0..1")
-    source_text = [semantic_text(s) for s in sources]
-    target_text = [semantic_text(t) for t in targets]
-    truncated_sources = [encoder.truncated(t, is_query=True) for t in source_text]
-    truncated_targets = [encoder.truncated(t) for t in target_text]
-    vectors = np.concatenate([encoder.encode_queries(source_text), encoder.encode_documents(target_text)])
-    if vectors.ndim != 2 or len(vectors) != len(sources) + len(targets) or not np.isfinite(vectors).all():
+def _unit_vectors(encoder, texts):
+    vectors = np.asarray(encoder.encode(texts))
+    if vectors.ndim != 2 or len(vectors) != len(texts) or not np.isfinite(vectors).all():
         raise ValueError("Encoder returned invalid embeddings")
-    norms = np.linalg.norm(vectors, axis=1, keepdims=True)
-    vectors = vectors / np.maximum(norms, 1e-12)
-    semantic = vectors[:len(sources)] @ vectors[len(sources):].T
+    return vectors / np.maximum(np.linalg.norm(vectors, axis=1, keepdims=True), 1e-12)
+
+
+def score_pair(lexical, name_semantic, definition):
+    if definition is not None:
+        return definition, "definition_similarity"
+    if lexical == 1:
+        return 1., "exact_name_without_two_definitions"
+    return min(lexical, name_semantic), "name_similarity_without_two_definitions"
+
+
+def rank_candidates(sources, targets, encoder, top_k=DEFAULT_TOP_K, minimum=DEFAULT_MINIMUM):
+    if not 1 <= top_k <= 1000 or not 0 <= minimum <= 1:
+        raise ValueError("top-k must be 1..1000; minimum must be 0..1")
+    records = sources + targets
+    names = [". ".join([c.label] + c.aliases[:8]) for c in records]
+    definitions = [". ".join(c.definitions) for c in records]
+    name_variants = [normalized_names(c) for c in records]
+    truncated = cache(encoder.truncated)
+    # Compare like with like. Names never enter the definition embeddings.
+    name_vectors = _unit_vectors(encoder, names)
+    described = [i for i, text in enumerate(definitions) if text]
+    definition_vectors = dict(zip(described, _unit_vectors(encoder, [definitions[i] for i in described]))) if described else {}
     candidates = []
     for i, source in enumerate(sources):
         rows = []
-        for j, target in enumerate(targets):
-            if source.iri == target.iri:
+        for j, target in enumerate(targets, start=len(sources)):
+            if (source.iri == target.iri or target.iri in source.parents or source.iri in target.parents
+                    or target.iri in source.disjoints or source.iri in target.disjoints):
                 continue
-            lexical = name_score(source, target)
-            meaning = float(np.clip(semantic[i, j], 0, 1))
-            score = name_weight * lexical + (1 - name_weight) * meaning
+            lexical = name_score(name_variants[i], name_variants[j])
+            name_semantic = float(np.clip(name_vectors[i] @ name_vectors[j], 0, 1))
+            definition = None
+            if i in definition_vectors and j in definition_vectors:
+                definition = float(np.clip(definition_vectors[i] @ definition_vectors[j], 0, 1))
+            score, basis = score_pair(lexical, name_semantic, definition)
             if score < minimum:
                 continue
             warnings = warnings_for(source, target)
-            if truncated_sources[i] or truncated_targets[j]:
+            if definition is None:
+                warnings.append("Name-based candidate; equivalence needs review")
+            if any(truncated(text) for text in (names[i], names[j], definitions[i], definitions[j]) if text):
                 warnings.append("Model input truncated; inspect full evidence in run JSON")
-            evidence = []
-            if lexical == 1:
-                evidence.append("Exact normalized name or synonym")
-            if target.iri in source.equivalents or source.iri in target.equivalents:
-                evidence.append("Asserted owl:equivalentClass")
             rows.append({"source_iri": source.iri, "target_iri": target.iri,
                          "target_namespace": target.namespace, "score": score,
-                         "name_score": lexical, "semantic_score": meaning,
-                         "evidence": evidence, "warnings": warnings})
+                         "name_score": lexical, "name_semantic_score": name_semantic,
+                         "definition_score": definition, "score_basis": basis,
+                         "warnings": warnings})
         rows.sort(key=lambda row: (-row["score"], row["target_iri"]))
         candidates.extend(dict(row, rank=n) for n, row in enumerate(rows[:top_k], 1))
     return candidates
 
 
-def build_run(source, lower, source_namespace, lower_namespace, encoder, *, top_k=5, minimum=.65, name_weight=.4):
+def build_run(source, lower, source_namespace, lower_namespace, encoder, *, top_k=DEFAULT_TOP_K, minimum=DEFAULT_MINIMUM):
     if source_namespace.startswith(lower_namespace) or lower_namespace.startswith(source_namespace):
         raise ValueError("Source and lower namespaces must be distinct and must not contain each other")
     sources, source_meta = extract(source, source_namespace)
     targets, lower_meta = extract(lower, lower_namespace)
     if source_meta["sha256"] == lower_meta["sha256"]:
         raise ValueError("Source and lower inputs must be distinct, including file copies")
-    candidates = rank_candidates(sources, targets, encoder, top_k, minimum, name_weight)
+    candidates = rank_candidates(sources, targets, encoder, top_k, minimum)
     packages = {p: version(p) for p in ("rdflib", "sentence-transformers", "openpyxl", "numpy", "torch")}
-    payload = {"schema_version": SCHEMA, "tool_version": __version__, "pipeline_version": PIPELINE_VERSION, "direction": "source_to_lower", "source": source_meta,
+    payload = {"schema_version": SCHEMA, "tool_version": __version__, "direction": "source_to_lower", "source": source_meta,
                "lower": lower_meta, "settings": {"model": MODEL, "revision": REVISION,
-               "top_k": top_k, "minimum": minimum, "name_weight": name_weight,
-               "semantic_weight": 1 - name_weight, "device": "cpu", "query_prompt": "query", "packages": packages},
+               "top_k": top_k, "minimum": minimum, "device": "cpu",
+               **MATCHING_SETTINGS, "packages": packages},
                "sources": [asdict(c) for c in sources], "targets": [asdict(c) for c in targets],
                "candidates": candidates}
     return {"created_at": datetime.now(RUN_TIMEZONE).isoformat(), "payload": payload}
-
-

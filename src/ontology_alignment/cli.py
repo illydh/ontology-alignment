@@ -5,9 +5,9 @@ import json
 from pathlib import Path
 import sys
 
-from .core_v2 import LocalEncoder, build_run, setup_model
-from .paths_v2 import MODEL_CACHE, OUTPUT_ROOT, create_run_directory
-from .workbook_v2 import write_workbook
+from .core import (DEFAULT_MINIMUM, DEFAULT_TOP_K, MODEL_CACHE, OUTPUT_ROOT,
+                      LocalEncoder, build_run, create_run_directory, setup_model)
+from .workbook import write_workbook
 
 
 def main(argv=None):
@@ -21,8 +21,8 @@ def main(argv=None):
     align.add_argument("--output-root", type=Path, default=OUTPUT_ROOT)
     align.add_argument("--label", default="alignment")
     align.add_argument("--model-cache-dir", type=Path, default=MODEL_CACHE)
-    align.add_argument("--top-k", type=int, default=5)
-    align.add_argument("--minimum", type=float, default=.80)
+    align.add_argument("--top-k", type=int, default=DEFAULT_TOP_K)
+    align.add_argument("--minimum", type=float, default=DEFAULT_MINIMUM)
     args = parser.parse_args(argv)
     try:
         if args.command == "setup-model":
@@ -33,8 +33,8 @@ def main(argv=None):
                             LocalEncoder(args.model_cache_dir), top_k=args.top_k,
                             minimum=args.minimum)
             output = create_run_directory(args.output_root, args.label)
-            write_workbook(run, output / "candidates_v2.xlsx")
-            (output / "run_v2.json").write_text(json.dumps(run, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
+            write_workbook(run, output / "candidates.xlsx")
+            (output / "run.json").write_text(json.dumps(run, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
             print(json.dumps({"output_dir": str(output), "candidates": len(run["payload"]["candidates"])}))
         return 0
     except (ValueError, OSError) as exc:
